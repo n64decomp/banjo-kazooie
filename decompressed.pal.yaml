@@ -899,7 +899,7 @@ segments:
   - [0x10542C0, c, code_DAAA0] #DONE
   - [0x1054830, c, code_DB010] #DONE
   - [0x1055CD0, c, code_DC4B0]
-  - [0x1055E20, bin, data_DC600] #unreferenced
+  - [0x1055E20, .data, data_DC600] #unreferenced
   - [0x1055E50, .data, code_1550]
   - [0x1055E70, .data, ba/anim]
   - [0x1055EA0, .data, snackerctl]
@@ -925,8 +925,7 @@ segments:
   - [0x10572D0, .data, bs/bLongLeg]
   - [0x10572F0, .data, bs/bPeck]
   - [0x1057300, .data, bs/bShock]
-  - [0x1057310, bin, data_DDAF0] #unreferenced
-  - [0x1057320, .data, bs/bTrot]
+  - [0x1057310, .data, bs/bTrot]
   - [0x1057360, .data, bs/bWhirl]
   - [0x1057380, .data, bs/carry]
   - [0x1057390, .data, bs/croc]
@@ -1082,7 +1081,7 @@ segments:
   - [0x1064810, .data, code_B9770]
   - [0x1064860, .data, code_BD100]
   - [0x1064870, .data, code_BE2C0]
-  - [0x1064880, bin, data_EAF40] #unreferenced
+  - [0x1064880, .data, data_EAF40] #unreferenced
   - [0x1064890, .data, demo]
   - [0x10648A0, .data, code_C4320]
   - [0x1064960, .data, code_C4F40]
