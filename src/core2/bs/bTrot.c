@@ -9,6 +9,10 @@
 #include "core2/yaw.h"
 
 /* .data */
+f32 D_80364A80 = 30.0f;
+f32 D_80364A84 = 300.0f;
+f32 D_80364A88 = 1.2f;
+f32 D_80364A8C = 0.3f;
 f32 gBsbTrotMinWalkVelocity = 30.0f;
 f32 gBsbTrotMaxWalkVelocity = 700.0f;
 f32 gBsbTrotMinTurboVelocity = 80.0f;
