@@ -1,10 +1,11 @@
 #include <ultra64.h>
 #include "core1/core1.h"
+#include "math.h"
 
-// all functions in this file are unsued
+// Probably leftover debugging functions
 
-static Gfx sGfxSublist[] = {
-    gsSPClearGeometryMode(G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0060CD00),
+static Gfx sgcdebugdraw_gfxSetup[] = {
+    gsSPClearGeometryMode(0x00FFFF00), // clear geometry modes (bits 8–23)
     gsSPTexture(0, 0, 0, G_TX_RENDERTILE, G_OFF),
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_1PRIMITIVE),
@@ -14,19 +15,17 @@ static Gfx sGfxSublist[] = {
     gsSPEndDisplayList()
 };
 
-void func_80241490(Gfx **gfx, Vtx **vtx, s32 arg2[3], s32 arg3[3], s32 arg4[3], s32 arg5[3], bool cull_front, s32 arg7) {
-    s32 vp_position[3];
-    s32 var_a0;
-    s32 var_v0;
-    s32 var_v1;
+// Draws an axis-aligned box in world coordinates
+void gcdebugdraw_drawAABB(Gfx **gfx, Vtx **vtx, s32 min[3], s32 max[3], s32 rgb[3], s32 axis_blend[3], bool cull_back, bool opaque) {
+    s32 view_pos[3];
+    int y, z, x;
     s32 colors[3][4];
-    s32 i;
 
-    viewport_getPosition_vec3w(vp_position);
+    viewport_getPosition_vec3w(view_pos);
 
-    gSPDisplayList((*gfx)++, sGfxSublist);
+    gSPDisplayList((*gfx)++, sgcdebugdraw_gfxSetup);
 
-    if (cull_front != FALSE) {
+    if (cull_back) {
         gSPSetGeometryMode((*gfx)++, G_ZBUFFER | G_CULL_BACK);
     } else {
         gSPSetGeometryMode((*gfx)++, G_ZBUFFER | G_CULL_FRONT);
@@ -34,18 +33,12 @@ void func_80241490(Gfx **gfx, Vtx **vtx, s32 arg2[3], s32 arg3[3], s32 arg4[3], 
 
     gSPVertex((*gfx)++, *vtx, 8, 0);
     
-    for(i = 0; i < 2; i++){
-        for(var_a0 = 0; var_a0 < 2; var_a0++){
-            for(var_v1 = 0; var_v1 < 2; var_v1++){
-                var_v0 = (var_v1 == 0) ? arg2[0] : arg3[0];
-                (*vtx)->v.ob[0] = (s16) (var_v0 - vp_position[0]);
-
-                var_v0 = (i == 0) ? arg2[1] : arg3[1];
-                (*vtx)->v.ob[1] = (s16) (var_v0 - vp_position[1]);
-
-                var_v0 = (var_a0 == 0) ? arg2[2] : arg3[2];
-                (*vtx)->v.ob[2] = (s16) (var_v0 - vp_position[2]);
-
+    for (y = 0; y < 2; y++) {
+        for (z = 0; z < 2; z++) {
+            for (x = 0; x < 2; x++) {
+                (*vtx)->v.ob[0] = (s16) (((x == 0) ? min[0] : max[0]) - view_pos[0]);
+                (*vtx)->v.ob[1] = (s16) (((y == 0) ? min[1] : max[1]) - view_pos[1]);
+                (*vtx)->v.ob[2] = (s16) (((z == 0) ? min[2] : max[2]) - view_pos[2]);
                 (*vtx)->v.flag = 0;
                 (*vtx)->v.tc[0] = 0;
                 (*vtx)->v.tc[1] = 0;
@@ -58,21 +51,22 @@ void func_80241490(Gfx **gfx, Vtx **vtx, s32 arg2[3], s32 arg3[3], s32 arg4[3], 
         }
     }
 
-    if (arg7 != 0) {
-        for(i = 0; i < 3; i++){
-            for(var_v1 = 0; var_v1 < 3; var_v1++){
-                colors[i][var_v1] = (arg4[var_v1] * arg5[i]) / 255;
+    if (opaque) {
+        for (y = 0; y < 3; y++) {
+            for (x = 0; x < 3; x++) {
+                colors[y][x] = (rgb[x] * axis_blend[y]) / 255;
             }
-            colors[i][3] = 0xFF;
+            colors[y][3] = 255;
         }
     } else {
-        for(i = 0; i < 3; i++){
-            for(var_v1 = 0; var_v1 < 3; var_v1++){
-                colors[i][var_v1] = arg4[var_v1];
+        for (y = 0; y < 3; y++) {
+            for (x = 0; x < 3; x++) {
+                colors[y][x] = rgb[x];
             }
-            colors[i][3] = arg5[i];
+            colors[y][3] = axis_blend[y];
         }
     }
+
     gDPPipeSync((*gfx)++);
     gDPSetPrimColor((*gfx)++, 0, 0, colors[0][0], colors[0][1], colors[0][2], colors[0][3]);
     gSP2Triangles((*gfx)++, 7, 3, 5, 0, 5, 3, 1, 0);
@@ -89,22 +83,25 @@ void func_80241490(Gfx **gfx, Vtx **vtx, s32 arg2[3], s32 arg3[3], s32 arg4[3], 
     gSP2Triangles((*gfx)++, 0, 1, 2, 0, 1, 3, 2, 0);
 }
 
-void func_80241928(Gfx** gfx, Vtx** vtx, s32 arg2[3], s32 arg3, s32 arg4[3]) {
-    s32 vp_position[3];
-    f32 var_f26;
-    s32 var_fp;
-    s32 var_s0;
+// Draws an axis-aligned vertical cylinder in world coordinates
+void gcdebugdraw_drawCylinder(Gfx** gfx, Vtx** vtx, s32 center[3], s32 radius, s32 rgb[3]) {
+    s32 view_pos[3];
+    f32 arc;
+    s32 quadrant;
+    s32 dy;
 
-    viewport_getPosition_vec3w(vp_position);
-    for(var_fp = 0; var_fp < 4; var_fp++){
-        gSPDisplayList((*gfx)++, sGfxSublist);
+    viewport_getPosition_vec3w(view_pos);
+
+    for(quadrant = 0; quadrant < 4; quadrant++) {
+        gSPDisplayList((*gfx)++, sgcdebugdraw_gfxSetup);
         gSPSetGeometryMode((*gfx)++, G_ZBUFFER);
         gSPVertex((*gfx)++, *vtx, 10, 0);
-        for(var_f26 = 0; var_f26 <= 90; var_f26 += 22.5){
-            for(var_s0 = -300; var_s0 < 900; var_s0 += 600){
-                (*vtx)->v.ob[0] = ((ml_sin_deg(var_fp*90 + var_f26) * arg3) + (f32) arg2[0]) - vp_position[0];
-                (*vtx)->v.ob[1] = ((var_s0 / 2) + arg2[1]) - vp_position[1];
-                (*vtx)->v.ob[2] = ((ml_cos_deg(var_fp*90 + var_f26) * arg3) + (f32) arg2[2]) - vp_position[2];
+
+        for (arc = 0; arc <= 90; arc += 22.5) {
+            for (dy = -300; dy < 900; dy += 600) {
+                (*vtx)->v.ob[0] = ((ml_sin_deg(quadrant * 90 + arc) * radius) + (f32) center[0]) - view_pos[0];
+                (*vtx)->v.ob[1] = ((dy / 2) + center[1]) - view_pos[1];
+                (*vtx)->v.ob[2] = ((ml_cos_deg(quadrant * 90 + arc) * radius) + (f32) center[2]) - view_pos[2];
                 (*vtx)->v.tc[0] = 0;
                 (*vtx)->v.tc[1] = 0;
                 (*vtx)->v.cn[0] = 0;
@@ -116,61 +113,53 @@ void func_80241928(Gfx** gfx, Vtx** vtx, s32 arg2[3], s32 arg3, s32 arg4[3]) {
         }
         gDPPipeSync((*gfx)++);
         
-        for(var_f26 = 0; var_f26 < 4; var_f26++){
-            gDPSetPrimColor((*gfx)++, 0, 0, arg4[0], arg4[1], arg4[2], 90.0f + (var_fp * 25.0f) + (var_f26 * 6.25f));
-            gSP2Triangles((*gfx)++, var_f26*2, var_f26*2 + 3, var_f26*2 + 1, var_f26*2, var_f26*2, var_f26*2 + 2, var_f26*2 + 3, var_f26*2);
+        for (arc = 0; arc < 4; arc++) {
+            gDPSetPrimColor((*gfx)++, 0, 0, rgb[0], rgb[1], rgb[2], 90.0f + (quadrant * 25.0f) + (arc * 6.25f));
+            gSP2Triangles((*gfx)++, arc * 2, arc * 2 + 3, arc * 2 + 1, arc * 2, arc * 2, arc * 2 + 2, arc * 2 + 3, arc * 2);
         }
     }
 }
 
-void func_802424D4(Gfx **gfx, Mtx **mtx, Vtx **vtx, f32 arg3[3], f32 arg4[3], f32 arg5, s32 arg6[4]) {
-    s32 var_a0;
-    s32 var_v0;
-    s32 var_v1;
-    f32 sp80[3];
-    f32 sp74[3];
-    f32 sp68[3];
-    f32 sp5C[3];
-    f32 sp50[3];
-    f32 sp44[3];
+// Draws a thick line (actually two crossed quads) in world coordinates
+void gcdebugdraw_drawLine(Gfx **gfx, Mtx **mtx, Vtx **vtx, f32 start[3], f32 end[3], f32 half_width, s32 rgba[4]) {
+    int i, j;
+    s32 pad;
+    f32 delta[3];
+    f32 perp_h[3], perp_v[3];
+    f32 view_pos[3];
+    f32 end_corrected[3];
+    f32 direction[3];
 
-    sp50[0] = arg4[0];
-    sp50[1] = arg4[1];
-    sp50[2] = arg4[2];
-    if ((arg3[0] != sp50[0]) || (arg3[1] != sp50[1]) || (arg3[2] != sp50[2])) {
-        if ((arg3[0] == sp50[0]) && (arg3[2] == sp50[2])) {
-            sp50[0] += 0.05;
+    TUPLE_COPY(end_corrected, end);
+
+    if ((start[0] != end_corrected[0]) || (start[1] != end_corrected[1]) || (start[2] != end_corrected[2])) {
+        // if the line is purely vertical, the calculation would divide by 0, so shift the end-point minimal
+        if ((start[0] == end_corrected[0]) && (start[2] == end_corrected[2])) {
+            end_corrected[0] += 0.05;
         }
-        sp80[0] = sp50[0] - arg3[0];
-        sp80[1] = sp50[1] - arg3[1];
-        sp80[2] = sp50[2] - arg3[2];
-        ml_vec3f_normalize_copy(sp44, sp80);
 
-        sp74[0] = -sp44[2];
-        sp74[1] = 0.0f;
-        sp74[2] = sp44[0];
-        ml_vec3f_normalize(sp74);
-        sp74[0] *= arg5;
-        sp74[1] *= arg5;
-        sp74[2] *= arg5;
+        TUPLE_DIFF_COPY(delta, end_corrected, start);
+        ml_vec3f_normalize_copy(direction, delta);
 
-        sp68[0] = (sp44[1] * sp74[2]) - (sp44[2]*sp74[1]);
-        sp68[1] = (sp44[2] * sp74[0]) - (sp44[0]*sp74[2]);
-        sp68[2] = (sp44[0] * sp74[1]) - (sp44[1]*sp74[0]);
-        ml_vec3f_normalize(sp68);
-        sp68[0] *= arg5;
-        sp68[1] *= arg5;
-        sp68[2] *= arg5;
+        TUPLE_ASSIGN(perp_h, -direction[2], 0.0f, direction[0]);
+        ml_vec3f_normalize(perp_h);
+        TUPLE_SCALE(perp_h, half_width);
 
-        viewport_getPosition_vec3f(sp5C);
-        gSPDisplayList((*gfx)++, sGfxSublist);
+        TUPLE_CROSS_PRODUCT(perp_v, direction, perp_h);
+        ml_vec3f_normalize(perp_v);
+        TUPLE_SCALE(perp_v, half_width);
+
+        viewport_getPosition_vec3f(view_pos);
+
+        gSPDisplayList((*gfx)++, sgcdebugdraw_gfxSetup);
         gSPSetGeometryMode((*gfx)++, G_ZBUFFER);
         gSPVertex((*gfx)++, *vtx, 8, 0);
-        for( var_a0 = 0; var_a0 < 2; var_a0++){
-            for(var_v0 = -1; var_v0 < 3; var_v0+=2) {
-                (*vtx)->v.ob[0] = (arg3[0] + (var_a0 * sp80[0]) + (var_v0 * sp74[0])) - sp5C[0];
-                (*vtx)->v.ob[1] = (arg3[1] + (var_a0 * sp80[1]) + (var_v0 * sp74[1])) - sp5C[1];
-                (*vtx)->v.ob[2] = (arg3[2] + (var_a0 * sp80[2]) + (var_v0 * sp74[2])) - sp5C[2];
+
+        for (i = 0; i < 2; i++) {
+            for (j = -1; j < 3; j += 2) {
+                (*vtx)->v.ob[0] = (start[0] + (i * delta[0]) + (j * perp_h[0])) - view_pos[0];
+                (*vtx)->v.ob[1] = (start[1] + (i * delta[1]) + (j * perp_h[1])) - view_pos[1];
+                (*vtx)->v.ob[2] = (start[2] + (i * delta[2]) + (j * perp_h[2])) - view_pos[2];
                 (*vtx)->v.tc[0] = 0;
                 (*vtx)->v.tc[1] = 0;
                 (*vtx)->v.cn[0] = 0;
@@ -181,11 +170,11 @@ void func_802424D4(Gfx **gfx, Mtx **mtx, Vtx **vtx, f32 arg3[3], f32 arg4[3], f3
             }
         }
 
-        for( var_a0 = 0; var_a0 < 2; var_a0++){
-            for(var_v0 = -1; var_v0 < 3; var_v0+=2) {
-                (*vtx)->v.ob[0] = (arg3[0] + (var_a0 * sp80[0]) + (var_v0 * sp68[0])) - sp5C[0];
-                (*vtx)->v.ob[1] = (arg3[1] + (var_a0 * sp80[1]) + (var_v0 * sp68[1])) - sp5C[1];
-                (*vtx)->v.ob[2] = (arg3[2] + (var_a0 * sp80[2]) + (var_v0 * sp68[2])) - sp5C[2];
+        for (i = 0; i < 2; i++) {
+            for (j = -1; j < 3; j += 2) {
+                (*vtx)->v.ob[0] = (start[0] + (i * delta[0]) + (j * perp_v[0])) - view_pos[0];
+                (*vtx)->v.ob[1] = (start[1] + (i * delta[1]) + (j * perp_v[1])) - view_pos[1];
+                (*vtx)->v.ob[2] = (start[2] + (i * delta[2]) + (j * perp_v[2])) - view_pos[2];
                 (*vtx)->v.tc[0] = 0;
                 (*vtx)->v.tc[1] = 0;
                 (*vtx)->v.cn[0] = 0;
@@ -195,39 +184,39 @@ void func_802424D4(Gfx **gfx, Mtx **mtx, Vtx **vtx, f32 arg3[3], f32 arg4[3], f3
                 (*vtx)++;
             }
         }
+
         gDPPipeSync((*gfx)++);
-        gDPSetPrimColor((*gfx)++, 0, 0, arg6[0], arg6[1], arg6[2], arg6[3]);
+        gDPSetPrimColor((*gfx)++, 0, 0, rgba[0], rgba[1], rgba[2], rgba[3]);
         gSP1Quadrangle((*gfx)++, 0, 1, 3, 2, 0);
         gSP1Quadrangle((*gfx)++, 4, 5, 7, 6, 0);
     }
 }
 
-void func_80242BE8(Gfx **gfx, Vtx **vtx, f32 arg2[2][2][2][3], s32 color[3], s32 alpha_values[3], s32 cull_back)
-{
-    f32 vp_position[3];
-    #define var_v0 ((f32*)((u8*)arg2 + (i << 2) * sizeof(f32[3]) + (j << 1) * sizeof(f32[3]) + k * sizeof(f32[3])))
-    s32 i;
-    s32 j;
-    s32 k;
+// Draws an arbitrary box in world coordinates
+void gcdebugdraw_drawBox(Gfx **gfx, Vtx **vtx, f32 points[2][2][2][3], s32 rgb[3], s32 axis_alpha[3], bool cull_back) {
+    f32 view_pos[3];
+    int i, j, k;
     
-    viewport_getPosition_vec3f(vp_position);
+    viewport_getPosition_vec3f(view_pos);
 
-    gSPDisplayList((*gfx)++, sGfxSublist);
+    gSPDisplayList((*gfx)++, sgcdebugdraw_gfxSetup);
 
-    if (cull_back){
+    if (cull_back) {
         gSPSetGeometryMode((*gfx)++, G_CULL_BACK);
-    }  else  {
+    } else {
         gSPSetGeometryMode((*gfx)++, G_CULL_FRONT);
     }
 
     gSPVertex((*gfx)++, *vtx, 8, 0);
 
+#define point ((f32 *) ((u8 *) points + (i << 2) * sizeof(f32[3]) + (j << 1) * sizeof(f32[3]) + k * sizeof(f32[3])))
+
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             for (k = 0; k < 2; k++) {
-                (*vtx)->v.ob[0] = var_v0[0] - vp_position[0];
-                (*vtx)->v.ob[1] = var_v0[1] - vp_position[1];
-                (*vtx)->v.ob[2] = var_v0[2] - vp_position[2];
+                (*vtx)->v.ob[0] = point[0] - view_pos[0];
+                (*vtx)->v.ob[1] = point[1] - view_pos[1];
+                (*vtx)->v.ob[2] = point[2] - view_pos[2];
                 (*vtx)->v.flag  = 0;
                 (*vtx)->v.tc[0] = 0;
                 (*vtx)->v.tc[1] = 0;
@@ -240,20 +229,20 @@ void func_80242BE8(Gfx **gfx, Vtx **vtx, f32 arg2[2][2][2][3], s32 color[3], s32
         }
     }
 
-    #undef var_v0
+#undef point
 
     gDPPipeSync((*gfx)++);
-    gDPSetPrimColor((*gfx)++, 0, 0, color[0], color[1], color[2], alpha_values[0]);
+    gDPSetPrimColor((*gfx)++, 0, 0, rgb[0], rgb[1], rgb[2], axis_alpha[0]);
     gSP2Triangles((*gfx)++, 7, 3, 5, 0, 5, 3, 1, 0);
     gSP1Quadrangle((*gfx)++, 6, 4, 0, 2, 0);
     
     gDPPipeSync((*gfx)++);
-    gDPSetPrimColor((*gfx)++, 0, 0, color[0], color[1], color[2], alpha_values[1]);
+    gDPSetPrimColor((*gfx)++, 0, 0, rgb[0], rgb[1], rgb[2], axis_alpha[1]);
     gSP1Quadrangle((*gfx)++, 7, 6, 2, 3, 0);
     gSP2Triangles((*gfx)++, 4, 5, 0, 0, 5, 1, 0, 0);
     
     gDPPipeSync((*gfx)++);
-    gDPSetPrimColor((*gfx)++, 0, 0, color[0], color[1], color[2], alpha_values[2]);
+    gDPSetPrimColor((*gfx)++, 0, 0, rgb[0], rgb[1], rgb[2], axis_alpha[2]);
     gSP1Quadrangle((*gfx)++, 5, 4, 6, 7, 0);
     gSP2Triangles((*gfx)++, 0, 1, 2, 0, 1, 3, 2, 0);
 }
