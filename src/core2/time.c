@@ -19,7 +19,7 @@ void time_reset(void){
 
 void time_setDeltaReal_sec(f32 d_seconds){
     if(d_seconds != 0.0f){
-        s_dTimeReal_sec = MIN(d_seconds, VER_SELECT(0.05, 0.06, 0.05, 0.05));
+        s_dTimeReal_sec = MIN(d_seconds, 3 / (f64) FRAMERATE);
     }
     else{
         s_dTimeReal_sec = 0.01f;

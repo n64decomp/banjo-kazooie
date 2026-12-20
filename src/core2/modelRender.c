@@ -1235,12 +1235,17 @@ void modelRender_free(void) {
 }
 
 void modelRender_init(void) {
+#if VERSION == VERSION_USA_1_0
     modelRender_reset();
+#endif
     D_80383758.unk18 = 0;
     D_803837E0.cur_lookat = D_803837E0.lookat_buffer;
     D_803837E0.lookat_buffer_end = D_803837E0.cur_lookat + ARRAYLEN(D_803837E0.lookat_buffer);
     D_803837E0.eye_pos[0] = D_803837E0.eye_pos[1] = D_803837E0.eye_pos[2] = 0.0f;
     modelRenderAnimMtxList = animMtxList_new();
+#if VERSION == VERSION_PAL
+    modelRender_reset();
+#endif
 }
 
 void modelRender_func_8033A1FC(void) {

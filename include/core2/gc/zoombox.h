@@ -202,7 +202,8 @@ typedef struct {
     u32 unk1A4_12:1;
     u32 unk1A4_11:1;
     u32 unk1A4_10:1;
-    u32 pad1A4_9:10;
+    u32 unk1A4_9:1; // PAL specific flag
+    u32 pad1A4_8:9;
 }GcZoombox; //size 0x1A8
 
 

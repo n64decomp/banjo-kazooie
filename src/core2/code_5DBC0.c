@@ -340,7 +340,9 @@ void func_802E5F10(Gfx **gfx) {
 
 void func_802E5F38(void){
     D_8037E900 = func_802E4B50();
+#if VERSION == VERSION_USA_1_0
     func_802E4E54(0);
+#endif
 }
 
 void func_802E5F68(void){

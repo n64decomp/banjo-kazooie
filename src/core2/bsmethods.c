@@ -60,7 +60,7 @@ bsMap bsMethodsTable[] = {
     {BS_31_ROLL,                   bstwirl_init,                  bstwirl_update,                bstwirl_end,                   func_802B5350},
     {BS_32_SLIDE,                  bsslide_init,                  bsslide_update,                bsslide_end,                   func_802B5350},
     {BS_33_WASHY_UNKNOWN,          bswashy_init,                  bswashy_update,                bswashy_end,                   func_802B9D00},
-    {BS_34_JIG_NOTEDOOR,           bsjig_notedoor_init,           bsjig_notedoor_update,         bsjig_notedoor_end,            VER_SELECT(func_80296590, 0x802b0cfc, 0, 0)},
+    {BS_34_JIG_NOTEDOOR,           bsjig_notedoor_init,           bsjig_notedoor_update,         bsjig_notedoor_end,            VER_SELECT(func_80296590, bsjig_jiggy_interrupt, 0, 0)},
     {BS_35_ANT_IDLE,               bsant_idle_init,               bsant_idle_update,             bsant_idle_end,                func_802B5350},
     {BS_36_ANT_WALK,               bsant_walk_init,               bsant_walk_update,             bsant_walk_end,                func_802B5350},
     {BS_37_ANT_WALK,               bsant_jump_init,               bsant_jump_update,             bsant_jump_end,                func_802B5350},

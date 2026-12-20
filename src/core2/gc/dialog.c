@@ -818,6 +818,12 @@ void func_80310D2C(void) {
             
             sp24 = g_Dialog.unk148 + g_Dialog.unk12C_11;
             func_80310B1C(sp24->unk0,sp24->unk2, sp24->unk10, sp24->unk18, sp24->unk1C, sp24->unk20);
+
+#if VERSION == VERSION_PAL
+            if (sp24->unk24) {
+                func_80310A5C(sp24->unk26, sp24->unk25, sp24->unk24, sp24->unk2 & 2, sp24->unk2 & 0x80);
+            }
+#endif
             
             g_Dialog.unk138 = sp24->unk14;
             func_8025A55C(8000, 300, 2);
@@ -889,8 +895,22 @@ void func_80310D2C(void) {
 
 int func_803110F8(s32 next_state, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(ActorMarker *, enum asset_e, s32)) {
     func_8025A55C(15000, 300, 2);
-    gcdialog_showDialogConditional(next_state + 0xe57, 0x84, NULL, NULL, NULL, NULL, arg4);
+#if VERSION != VERSION_PAL
+    gcdialog_showDialogConditional(next_state + ASSET_E57_DIALOG_UNKNOWN, 0x84, NULL, NULL, NULL, NULL, arg4);
     func_80310A5C(arg2, arg3, arg1, 0, 0);
+#else
+    if (gcdialog_showDialogConditional(next_state + 0xA81, 0x84, NULL, NULL, NULL, NULL, arg4) != 1) {
+        s32 idx = g_Dialog.unk12C_11 + g_Dialog.unk12C_15 - 1;
+        if (idx >= 4) {
+            idx -= 4;
+        }
+        g_Dialog.unk148[idx].unk24 = arg1;
+        g_Dialog.unk148[idx].unk25 = arg3;
+        g_Dialog.unk148[idx].unk26 = arg2;
+    } else {
+        func_80310A5C(arg2, arg3, arg1, 0, 0);
+    }
+#endif
     return 1;
 }
 
@@ -945,6 +965,11 @@ int gcdialog_showDialogConditional(s32 text_id, s32 arg1, f32 *pos, ActorMarker 
             g_Dialog.unk148[temp_v1].unk18 = (void *)callback;
             g_Dialog.unk148[temp_v1].unk1C = (void *)arg5;
             g_Dialog.unk148[temp_v1].unk20 = arg6;
+#if VERSION == VERSION_PAL
+            g_Dialog.unk148[temp_v1].unk24 = 0;
+            g_Dialog.unk148[temp_v1].unk25 = 0;
+            g_Dialog.unk148[temp_v1].unk26 = 0;
+#endif
             g_Dialog.unk12C_15++;
             if (arg1 & 0x08) {
                 if (!(func_802E4A08() || volatileFlag_get(VOLATILE_FLAG_1F_IN_CHARACTER_PARADE)) || !g_Dialog.unk128_3) { //L8031141C
@@ -959,7 +984,7 @@ int gcdialog_showDialogConditional(s32 text_id, s32 arg1, f32 *pos, ActorMarker 
                     }
                 }
             }
-            return 1;
+            return VER_SELECT(1, 2, 1, 1);
         }
     }
     return 0;

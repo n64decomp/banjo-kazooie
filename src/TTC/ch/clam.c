@@ -234,7 +234,7 @@ static void __chClam_takeDamage(ActorMarker *this_marker, ActorMarker *other_mar
     __chClam_emitLargeShellParticles(this->position, 2);
     __chClam_emitEyeParticles(this->position, 2);
     __chClam_emitSmallShellParticles(this->position, 0xC);
-    func_803115C4(VER_SELECT(ASSET_A14_DIALOG_CLAM_TAUNT, 0x914, 0, 0));
+    func_803115C4(ASSET_A14_DIALOG_CLAM_TAUNT);
     marker_despawn(this->marker);
 }
 
@@ -251,7 +251,7 @@ static void __chClam_attackOther(ActorMarker *this_marker, ActorMarker *other_ma
     
     if(baiFrame_getState() == 3) return;
 
-    if( !mapSpecificFlags_get(TTC_SPECIFIC_FLAG_5_CLAM_FIRST_MEET_TEXT_SHOWN) && gcdialog_showDialog(VER_SELECT(ASSET_A14_DIALOG_CLAM_TAUNT, 0x914, 0, 0), 0, NULL, NULL, NULL, NULL)){
+    if( !mapSpecificFlags_get(TTC_SPECIFIC_FLAG_5_CLAM_FIRST_MEET_TEXT_SHOWN) && gcdialog_showDialog(ASSET_A14_DIALOG_CLAM_TAUNT, 0, NULL, NULL, NULL, NULL)){
         mapSpecificFlags_set(TTC_SPECIFIC_FLAG_5_CLAM_FIRST_MEET_TEXT_SHOWN, TRUE);
     }
 

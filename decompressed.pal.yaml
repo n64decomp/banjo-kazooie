@@ -625,7 +625,7 @@ segments:
   - [0xFAD530, c, code_34310]
   - [0xFAD9B0, c, code_34790]
   - [0xFAE740, c, code_35520]
-  - [0xFAE8D0, textbin, nc/dynamicCamera_untouched] # PAL change
+  - [0xFAE8D0, c, nc/dynamicCamera]
   - [0xFB0BE0, c, code_379B0] #DONE
   - [0xFB0F00, c, nc/randomCamera] #DONE
   - [0xFB1080, c, code_37E50] #DONE
@@ -648,13 +648,13 @@ segments:
   - [0xFB4700, c, nc/dynamicCamF] #DONE
   - [0xFB47F0, c, nc/ba/1p] #DONE
   - [0xFB4DB0, c, spawnqueue]
-  - [0xFB6600, textbin, ch/gameSelect_untouched] # PAL change
+  - [0xFB6600, c, ch/gameSelect]
   - [0xFB7F70, c, fx/shoesparkle] #DONE
   - [0xFB80D0, c, ch/explosionripple] #DONE
   - [0xFB8180, c, ch/bubble] #DONE
   - [0xFB8390, c, ch/bigbutt] #DONE
   - [0xFB9590, c, code_400F0] #DONE
-  - [0xFB9F40, textbin, ch/jiggy_untouched]   # PAL change
+  - [0xFB9F40, c, ch/jiggy]
   - [0xFBA6A0, c, ch/jigsawdance] #DONE
   - [0xFBA9D0, c, code_41460]    #DONE
   - [0xFBB4A0, c, code_41F30]    #DONE
@@ -678,7 +678,7 @@ segments:
   - [0xFC3C60, c, ch/mumbo] #DONE
   - [0xFC52E0, c, mumbosign] #DONE
   - [0xFC5380, c, code_4BE10] #DONE
-  - [0xFC5590, textbin, code_4C020_untouched] # PAL change
+  - [0xFC5590, c, code_4C020]
   - [0xFC9110, c, ch/wadingboots] #DONE
   - [0xFC94A0, c, ch/badShad] #DONE
   - [0xFC9A20, c, code_50490] #DONE
@@ -699,10 +699,10 @@ segments:
   - [0xFCF020, c, ch/overlaycopyright] #DONE
   - [0xFCF150, c, ch/overlaypressstart] #DONE
   - [0xFCF400, c, ch/overlaynocontroller] #DONE
-  - [0xFCF680, textbin, ch/bottlesbonus_untouched] # PAL change
-  - [0xFD1210, textbin, ch/mumboshandwithpicture_untouched]
+  - [0xFCF680, c, ch/bottlesbonus]
+  - [0xFD1210, c, ch/mumboshandwithpicture]
   - [0xFD1770, c, code_581D0] #DONE
-  - [0xFD1A70, textbin, ch/bottlesbonuscursor_untouched] #DONE
+  - [0xFD1A70, c, ch/bottlesbonuscursor] #DONE
   - [0xFD2D20, c, code_59780] #DONE
   - [0xFD2F80, c, code_599E0] #DONE
   - [0xFD3020, c, ch/mumbotoken] #DONE
@@ -713,7 +713,7 @@ segments:
   - [0xFD5450, c, mapsavestate]
   - [0xFD57E0, c, code_5C240] #DONE
   - [0xFD5E10, c, code_5C870] #DONE
-  - [0xFD7160, textbin, code_5DBC0_untouched] # PAL change
+  - [0xFD7160, c, code_5DBC0]
   - [0xFD9090, c, code_5FB00] #DONE
   - [0xFD9310, c, code_5FD80] #DONE
   - [0xFD9320, c, code_5FD90] #DONE
@@ -765,9 +765,9 @@ segments:
   - [0xFF23E0, c, fx/lifescore] #DONE
   - [0xFF2DC0, c, fx/common3score] #DONE
   - [0xFF3210, c, fx/healthscore] #DONE
-  - [0xFF3CF0, textbin, fx/airscore_untouched] # PAL change
+  - [0xFF3CF0, c, fx/airscore]
   - [0xFF44D0, c, gccube]
-  - [0xFFB550, textbin, mapModel_untouched] # matches, but different data
+  - [0xFFB550, c, mapModel]
   - [0xFFC890, c, propModelList] #DONE
   - [0xFFD2C0, c, gc/section] #DONE
   - [0xFFD620, c, gc/sky] #DONE
@@ -775,17 +775,17 @@ segments:
   - [0xFFE720, c, code_851D0] #DONE
   - [0xFFED00, c, code_857B0] #DONE
   - [0xFFED50, c, code_85800] #DONE
-  - [0x1001380, textbin, gc/dialog_untouched] # PAL change
-  - [0x1003DB0, textbin, gc/pauseMenu_untouched] # PAL change
+  - [0x1001380, c, gc/dialog]
+  - [0x1003DB0, c, gc/pauseMenu]
   - [0x1007320, c, code_8DC20] #DONE
-  - [0x1007970, textbin, gc/zoombox_untouched] # PAL change
-  - [0x100B570, textbin, code_91E10_untouched] # probably matches, but unresolved symbols
-  - [0x100CD50, textbin, minigame_untouched] # PAL change
-  - [0x100D3A0, textbin, gc/parade_untouched] # PAL change
+  - [0x1007970, c, gc/zoombox]
+  - [0x100B570, c, code_91E10]
+  - [0x100CD50, c, minigame]
+  - [0x100D370, c, gc/parade]
   - [0x100DDB0, c, code_94620] #DONE
   - [0x100DF10, c, code_94780] #DONE
   - [0x100E1B0, c, code_94A20] #DONE
-  - [0x100EE40, textbin, code_956B0_untouched] # PAL change
+  - [0x100EE40, c, code_956B0]
   - [0x1012450, c, code_98CB0]
   - [0x1013000, c, quizquestionaskedbitfield] #DONE
   - [0x1013140, c, code_999A0] #DONE
@@ -795,24 +795,24 @@ segments:
   - [0x1013EE0, c, code_9A740] #DONE
   - [0x1014170, c, code_9A9D0] #DONE
   - [0x10144A0, c, levelspecificflags] #DONE
-  - [0x1014920, textbin, code_9B180_untouched] # PAL change
+  - [0x1014920, c, code_9B180]
   - [0x1014E00, c, code_9B650] #DONE
-  - [0x1015140, textbin, code_9B990_untouched] # PAL change
+  - [0x1015140, c, code_9B990]
   - [0x1015970, c, code_9C170] #DONE
   - [0x1016E40, c, code_9D640] #DONE
   - [0x1016F60, c, code_9D760] #DONE
   - [0x1017060, c, timedfuncqueue] #DONE
-  - [0x1017B70, textbin, code_9E370_untouched] # PAL change
+  - [0x1017B70, c, code_9E370]
   - [0x101E500, c, code_A4D00] #DONE
   - [0x101F3C0, c, code_A5BC0]
   - [0x1025400, c, code_ABC00] #DONE
   - [0x1025D20, c, gclights] #DONE
-  - [0x1026910, textbin, code_AD110_untouched] # contains external symbols (level overlays)
-  - [0x1026DB0, textbin, gsworld_untouched] # contains external symbols
+  - [0x1026910, c, code_AD110]
+  - [0x1026DB0, c, gsworld]
   - [0x1027A90, c, code_AE290] #DONE
   - [0x1027DD0, c, skeletalanim] #DONE
   - [0x10285A0, c, code_AEDA0]
-  - [0x102AC00, textbin, modelRender_untouched] # PAL change
+  - [0x102AC00, c, modelRender]
   - [0x102CD80, c, code_B3580] #DONE
   - [0x102D280, c, animationfile] #DONE
   - [0x102D890, c, code_B3A80] #DONE
@@ -840,12 +840,12 @@ segments:
   - [0x103A4F0, c, code_C0CF0] #DONE
   - [0x103A660, c, code_C0E60] #DONE
   - [0x103C420, c, animtexturecache] #DONE
-  - [0x103C730, textbin, demo_untouched] # PAL change
+  - [0x103C730, c, demo]
   - [0x103C9A0, c, code_C31A0] #DONE
   - [0x103CC00, c, rand]       #DONE
   - [0x103D240, c, code_C3A40] #DONE
   - [0x103D320, c, file] #DONE
-  - [0x103DB20, textbin, code_C4320_untouched] # PAL change
+  - [0x103DB20, c, code_C4320]
   - [0x103E750, c, code_C4F40] #DONE
   - [0x103EC50, c, code_C5440] #DONE
   - [0x103F300, c, code_C5AF0] #DONE
@@ -885,7 +885,7 @@ segments:
   - [0x104C2C0, c, ch/drips]   #DONE
   - [0x104C620, c, ch/icecube] #DONE
   - [0x104D860, c, ch/ghost]   #DONE
-  - [0x104E900, textbin, ch/flotsam_untouched] # PAL change
+  - [0x104E900, c, ch/flotsam]
   - [0x104F530, c, ch/skeleton] #DONE
   - [0x104F7F0, c, ch/seamangrublin] #DONE
   - [0x104F9A0, c, ch/mummum] #DONE
@@ -946,7 +946,7 @@ segments:
   - [0x1058620, .data, nc/ba/die]
   - [0x1058630, .data, nc/dynamicCamA]
   - [0x1058650, .data, spawnqueue]
-  - [0x1058660, databin, ch/gameSelect_untouched_data]
+  - [0x1058660, .data, ch/gameSelect]
   - [0x10587D0, .data, fx/shoesparkle]
   - [0x1058850, .data, ch/explosionripple]
   - [0x1058880, .data, ch/bubble]
@@ -1042,32 +1042,32 @@ segments:
   - [0x105D1B0, .data, fx/healthscore]
   - [0x105D200, .data, fx/airscore]
   - [0x105D250, .data, gccube]
-  - [0x105D480, databin, mapModel_untouched]
+  - [0x105D480, .data, mapModel]
   - [0x105E0A0, .data, propModelList]
   - [0x105E0B0, .data, gc/section]
   - [0x105E5E0, .data, gc/sky]
   - [0x105E9F0, .data, gc/transition]
   - [0x105ECF0, .data, code_851D0]
   - [0x105ED70, .data, gc/dialog]
-  - [0x105ED80, databin, gc/pauseMenu_untouched]
+  - [0x105ED80, .data, gc/pauseMenu]
   - [0x105EFD0, .data, code_8DC20]
   - [0x105F060, .data, gc/zoombox]
   - [0x10602E0, .data, code_91E10]
   - [0x1060310, .data, minigame]
-  - [0x1060340, databin, gc/parade_untouched]
+  - [0x1060340, .data, gc/parade]
   - [0x1060760, .data, code_94A20]
   - [0x1060770, .data, code_956B0]
   - [0x1060790, .data, code_98CB0]
-  - [0x10607A0, databin, code_9B180_untouched]
+  - [0x10607A0, .data, code_9B180]
   - [0x1060820, .data, code_9B650]
-  - [0x1060C60, databin, code_9B990_untouched]
+  - [0x1060C60, .data, code_9B990]
   - [0x1060DC0, .data, code_9D640]
   - [0x1060F00, .data, code_9E370]
   - [0x1060F70, .data, code_A4D00]
   - [0x1061150, .data, code_A5BC0]
   - [0x10611D0, .data, code_ABC00]
   - [0x1062310, .data, gclights]
-  - [0x1062320, databin, code_AD110_untouched] # lots of references to level overlays
+  - [0x1062320, .data, code_AD110]
   - [0x1062BF0, .data, gsworld]
   - [0x1062C00, .data, code_AEDA0]
   - [0x1062CE0, .data, modelRender]
@@ -1205,7 +1205,7 @@ segments:
   - [0x10686B0, .rodata, code_33F90]
   - [0x10686D0, .rodata, code_34310]
   - [0x10686E0, .rodata, code_34790]
-  - [0x1068710, rodatabin, nc/dynamicCamera_untouched]
+  - [0x1068710, .rodata, nc/dynamicCamera]
   - [0x1068860, .rodata, code_37E50]
   - [0x1068880, .rodata, nc/dynamicCam10]
   - [0x1068890, .rodata, nc/ba/die]
@@ -1219,11 +1219,11 @@ segments:
   - [0x1068950, .rodata, nc/dynamicCam3]
   - [0x1068960, .rodata, nc/dynamicCamA]
   - [0x1068970, .rodata, spawnqueue]
-  - [0x10689C0, rodatabin, ch/gameSelect_untouched2]
+  - [0x10689C0, .rodata, ch/gameSelect]
   - [0x1068D00, .rodata, ch/bubble]
   - [0x1068D10, .rodata, ch/bigbutt]
   - [0x1068DF0, .rodata, code_400F0]
-  - [0x1068E50, rodatabin, ch/jiggy_untouched]
+  - [0x1068E50, .rodata, ch/jiggy]
   - [0x1068ED0, .rodata, ch/jigsawdance]
   - [0x1068F40, .rodata, code_41460]
   - [0x1068F70, .rodata, code_41FB0]
@@ -1239,7 +1239,7 @@ segments:
   - [0x10691A0, .rodata, ch/shrapnel]
   - [0x10691C0, .rodata, ch/gloop]
   - [0x10691D0, .rodata, ch/mumbo]
-  - [0x1069280, rodatabin, code_4C020_untouched]
+  - [0x1069280, .rodata, code_4C020]
   - [0x10698A0, .rodata, ch/badShad]
   - [0x10698B0, .rodata, code_50490]
   - [0x10698C0, .rodata, levelcollectible]
@@ -1252,10 +1252,10 @@ segments:
   - [0x1069A60, .rodata, gc/gameoversign]
   - [0x1069A70, .rodata, ch/overlaypressstart]
   - [0x1069A80, .rodata, ch/overlaynocontroller]
-  - [0x1069A90, rodatabin, ch/bottlesbonus_untouched]
-  - [0x1069B00, rodatabin, ch/mumboshandwithpicture_untouched]
+  - [0x1069A90, .rodata, ch/bottlesbonus]
+  - [0x1069B00, .rodata, ch/mumboshandwithpicture]
   - [0x1069B20, .rodata, code_581D0]
-  - [0x1069B30, rodatabin, ch/bottlesbonuscursor_untouched]
+  - [0x1069B30, .rodata, ch/bottlesbonuscursor]
   - [0x1069B90, .rodata, code_599E0]
   - [0x1069BA0, .rodata, ch/mumbotoken]
   - [0x1069BB0, .rodata, ch/snacker]
@@ -1284,20 +1284,20 @@ segments:
   - [0x1069F60, .rodata, fx/jinjoscore]
   - [0x1069FC0, .rodata, fx/common3score]
   - [0x1069FE0, .rodata, fx/healthscore]
-  - [0x1069FF0, rodatabin, fx/airscore_untouched]
+  - [0x1069FF0, .rodata, fx/airscore]
   - [0x106A010, .rodata, gccube]
-  - [0x106A0D0, rodatabin, mapModel_untouched]
+  - [0x106A0D0, .rodata, mapModel]
   - [0x106A290, .rodata, propModelList]
   - [0x106A2A0, .rodata, gc/section]
   - [0x106AFA0, .rodata, gc/sky]
   - [0x106AFB0, .rodata, gc/transition]
   - [0x106B010, .rodata, code_85800]
-  - [0x106B030, rodatabin, gc/dialog_untouched]
-  - [0x106B0A0, rodatabin, gc/pauseMenu_untouched2]
-  - [0x106B640, rodatabin, gc/zoombox_untouched] 
-  - [0x106B710, rodatabin, code_91E10_untouched]
-  - [0x106B750, rodatabin, minigame_untouched]
-  - [0x106B770, rodatabin, gc/parade_untouched2]
+  - [0x106B030, .rodata, gc/dialog]
+  - [0x106B0A0, .rodata, gc/pauseMenu]
+  - [0x106B640, .rodata, gc/zoombox] 
+  - [0x106B710, .rodata, code_91E10]
+  - [0x106B750, .rodata, minigame]
+  - [0x106B770, .rodata, gc/parade]
   - [0x106BB20, .rodata, code_94A20]
   - [0x106BB30, .rodata, code_956B0]
   - [0x106BB40, .rodata, code_9A9D0]
@@ -1306,7 +1306,7 @@ segments:
   - [0x106BBE0, .rodata, code_9E370] 
   - [0x106BC60, .rodata, code_A4D00]
   - [0x106BC90, .rodata, code_A5BC0]
-  - [0x106BCB0, rodatabin, code_AD110_untouched2]
+  - [0x106BCB0, .rodata, code_AD110]
   - [0x106BCD0, .rodata, skeletalanim]
   - [0x106BCE0, .rodata, code_AEDA0]
   - [0x106BD30, .rodata, modelRender]
@@ -1323,7 +1323,7 @@ segments:
   - [0x106BEF0, .rodata, code_C0E60]
   - [0x106BF40, .rodata, rand]
   - [0x106BF60, .rodata, code_C3A40]
-  - [0x106BF70, rodatabin, code_C4320_untouched]
+  - [0x106BF70, .rodata, code_C4320]
   - [0x106BF90, .rodata, code_C5AF0]
   - [0x106BFB0, .rodata, code_C5CC0]
   - [0x106BFC0, .rodata, code_C5F00]
@@ -1562,7 +1562,6 @@ segments:
   - [0x0106C980, .bss, code_85800]
   - [0x0106C980, .bss, gc/dialog]
   - [0x0106C980, .bss, gc/pauseMenu]
-  - [0x0106C980, .bss, bss_pad_pal] # needs to be moved
   - [0x0106C980, .bss, code_8DC20]
   - [0x0106C980, .bss, gc/zoombox]
   - [0x0106C980, .bss, code_91E10]
@@ -1960,7 +1959,7 @@ segments:
   - [0x1097C10, c, rbbspawnqueue]
   - [0x1098270, c, code_CA0]
   - [0x1098B40, c, code_1570]
-  - [0x1099590, textbin, ch/grimlet_untouched] #PAL change
+  - [0x1099590, c, ch/grimlet]
   - [0x1099DE0, c, ch/cog]
   - [0x109A070, c, ch/axle]
   - [0x109A490, c, ch/enginefan]
@@ -1976,7 +1975,7 @@ segments:
   - [0x109D0B0, c, ch/anchor]
   - [0x109D210, c, ch/anchorctrl]
   - [0x109D510, c, ch/rarewareflag]
-  - [0x109D580, textbin, ch/bossboombox_untouched] #PAL change
+  - [0x109D580, c, ch/bossboombox]
   - [0x109F050, c, ch/bossboomboxctrl]
   - [0x109F110, c, ch/bellbuoy]
   - [0x109F5C0, c, ch/rowboat]
@@ -1988,7 +1987,7 @@ segments:
   - [0x10A12C0, .data, rbbspawnqueue]
   - [0x10A1400, .data, code_CA0]
   - [0x10A1470, .data, code_1570]
-  - [0x10A1580, databin, ch/grimlet_untouched]
+  - [0x10A1580, .data, ch/grimlet]
   - [0x10A15B0, .data, ch/cog]
   - [0x10A1630, .data, ch/axle]
   - [0x10A1730, .data, ch/enginefan]
@@ -2004,7 +2003,7 @@ segments:
   - [0x10A1CE0, .data, ch/anchor]
   - [0x10A1D10, .data, ch/anchorctrl]
   - [0x10A1D40, .data, ch/rarewareflag]
-  - [0x10A1D70, databin, ch/bossboombox_untouched]
+  - [0x10A1D70, .data, ch/bossboombox]
   - [0x10A1EF0, .data, ch/bossboomboxctrl]
   - [0x10A1F20, .data, ch/bellbuoy]
   - [0x10A1F50, .data, ch/rowboat]
@@ -2014,7 +2013,7 @@ segments:
   - [0x10A2080, .rodata, rbbspawnqueue]
   - [0x10A2090, .rodata, code_CA0]
   - [0x10A20B0, .rodata, code_1570]
-  - [0x10A2110, rodatabin, ch/grimlet]
+  - [0x10A2110, .rodata, ch/grimlet]
   - [0x10A2170, .rodata, ch/axle]
   - [0x10A2180, .rodata, ch/enginefanswitch]
   - [0x10A2190, .rodata, ch/propellor]
@@ -2131,10 +2130,10 @@ segments:
   - [0x10AF080, c, smspawnqueue]
   - [0x10AF540, c, code_5B0]
   - [0x10AFB80, c, code_BF0]
-  - [0x10AFCF0, textbin, ch/attacktutorial_untouched] # PAL change
+  - [0x10AFCF0, c, ch/attacktutorial]
   - [0x10B04B0, c, ch/vegetables]
   - [0x10B1890, c, code_2900]
-  - [0x10B1920, textbin, ch/smbottles_untouched] # PAL change
+  - [0x10B1920, c, ch/smbottles]
   - [0x10B2F50, c, code_3FC0]
   - [0x10B3000, c, ch/jumptutorial]
   - [0x10B3460, c, code_44D0]
@@ -2143,7 +2142,7 @@ segments:
   - [0x10B38C0, .data, smspawnqueue]
   - [0x10B38D0, .data, code_5B0]
   - [0x10B39D0, .data, code_BF0]
-  - [0x10B3A00, databin, ch/attacktutorial_untouched]
+  - [0x10B3A00, .data, ch/attacktutorial]
   - [0x10B3A30, .data, ch/vegetables]
   - [0x10B3D40, .data, ch/smbottles]
   - [0x10B3DD0, .data, code_3FC0]
@@ -2151,9 +2150,9 @@ segments:
   - [0x10B3EC0, .data, code_44D0]
   - [0x10B3EF0, .data, code_46C0]
   - [0x10B3F10, .rodata, code_5B0]
-  - [0x10B3F30, rodatabin, ch/attacktutorial_untouched]
+  - [0x10B3F30, .rodata, ch/attacktutorial]
   - [0x10B3FA0, .rodata, ch/vegetables]
-  - [0x10B4000, rodatabin, ch/smbottles_untouched]
+  - [0x10B4000, .rodata, ch/smbottles]
   - [0x10B4110, .rodata, code_44D0]
   - [0x10B4120, .rodata, code_46C0]
   - [0x10B4170, .bss, checksums]
@@ -2183,99 +2182,99 @@ segments:
   - [0x010BC760, .bss, checksums]
 - name: lair
   dir: lair
-  type: bin
+  type: code
   start: 0x010BC760
   vram: 0x80386DD0
   # follows_vram: core2
   exclusive_ram_id: overlay
-  # subsegments:
-  # - [0x1098070, c, lairspawnqueue] #DONE
-  # - [0x109C310, c, ch/cauldron] #DONE
-  # - [0x109D6B0, c, ch/brentilda] #DONE
-  # - [0x109DF40, c, code_5ED0] #DONE
-  # - [0x10A0760, c, jigsawpicture] #DONE
-  # - [0x10A1CB0, c, ch/cheato] #DONE
-  # - [0x10A21E0, c, ch/refillpillow] #DONE
-  # - [0x10A24A0, c, code_A430] #DONE
-  # - [0x10A2510, c, ch/gruntling] #DONE
-  # - [0x10A2880, c, code_A810] #DONE
-  # - [0x10A2DE0, c, code_AD70] #DONE
-  # - [0x10A3C40, c, ch/furnacefunprizes] #DONE
-  # - [0x10A4230, c, ch/lairgruntilda] #DONE
-  # - [0x10A4730, c, code_C6C0] #DONE
-  # - [0x10A4930, .data, lairspawnqueue]
-  # - [0x10A51A0, .data, ch/cauldron]
-  # - [0x10A5390, .data, ch/brentilda]
-  # - [0x10A53E0, .data, code_5ED0]
-  # - [0x10A6430, .data, jigsawpicture]
-  # - [0x10A64E0, .data, ch/cheato]
-  # - [0x10A6560, .data, ch/refillpillow]
-  # - [0x10A6600, .data, code_A430]
-  # - [0x10A6630, .data, ch/gruntling]
-  # - [0x10A6700, .data, code_A810]
-  # - [0x10A6730, .data, code_AD70]
-  # - [0x10A6860, .data, ch/furnacefunprizes]
-  # - [0x10A6940, .data, ch/lairgruntilda]
-  # - [0x10A69A0, .data, code_C6C0]
-  # - [0x10A69D0, .rodata, lairspawnqueue]
-  # - [0x10A6C80, .rodata, ch/cauldron]
-  # - [0x10A6D10, .rodata, ch/brentilda]
-  # - [0x10A6D40, .rodata, code_5ED0]
-  # - [0x10A6E50, .rodata, jigsawpicture]
-  # - [0x10A6EC0, .rodata, ch/cheato]
-  # - [0x10A6EF0, .rodata, ch/gruntling]
-  # - [0x10A6F30, .rodata, code_A810]
-  # - [0x10A6F50, .rodata, code_AD70]
-  # - [0x10A6F70, .rodata, ch/furnacefunprizes]
-  # - [0x10A6FB0, .rodata, ch/lairgruntilda]
-  # - [0x10A6FC0, .rodata, code_C6C0]
-  # - [0x10A6FD0, .bss, checksums]
-  # - [0x10A6FD0, .bss, lairspawnqueue]
-  # - [0x10A6FD0, .bss, code_A810]
+  subsegments:
+  - [0x010BC760, c, lairspawnqueue]
+  - [0x010C0A00, c, ch/cauldron]
+  - [0x010C1DA0, c, ch/brentilda]
+  - [0x010C2630, c, code_5ED0]
+  - [0x010C4E50, c, jigsawpicture]
+  - [0x010C63A0, c, ch/cheato]
+  - [0x010C68D0, c, ch/refillpillow]
+  - [0x010C6B90, c, code_A430]
+  - [0x010C6C00, c, ch/gruntling]
+  - [0x010C6F70, c, code_A810]
+  - [0x010C74D0, c, code_AD70]
+  - [0x010C8330, c, ch/furnacefunprizes]
+  - [0x010C8920, c, ch/lairgruntilda]
+  - [0x010C8E20, c, code_C6C0]
+  - [0x010C9020, .data, lairspawnqueue]
+  - [0x010C9890, .data, ch/cauldron]
+  - [0x010C9A80, .data, ch/brentilda]
+  - [0x010C9AD0, .data, code_5ED0]
+  - [0x010CAB20, .data, jigsawpicture]
+  - [0x010CABD0, .data, ch/cheato]
+  - [0x010CAC50, .data, ch/refillpillow]
+  - [0x010CACF0, .data, code_A430]
+  - [0x010CAD20, .data, ch/gruntling]
+  - [0x010CADF0, .data, code_A810]
+  - [0x010CAE20, .data, code_AD70]
+  - [0x010CAF50, .data, ch/furnacefunprizes]
+  - [0x010CB030, .data, ch/lairgruntilda]
+  - [0x010CB090, .data, code_C6C0]
+  - [0x010CB0C0, .rodata, lairspawnqueue]
+  - [0x010CB370, .rodata, ch/cauldron]
+  - [0x010CB400, .rodata, ch/brentilda]
+  - [0x010CB430, .rodata, code_5ED0]
+  - [0x010CB540, .rodata, jigsawpicture]
+  - [0x010CB5B0, .rodata, ch/cheato]
+  - [0x010CB5E0, .rodata, ch/gruntling]
+  - [0x010CB620, .rodata, code_A810]
+  - [0x010CB640, .rodata, code_AD70]
+  - [0x010CB660, .rodata, ch/furnacefunprizes]
+  - [0x010CB6A0, .rodata, ch/lairgruntilda]
+  - [0x010CB6B0, .rodata, code_C6C0]
+  - [0x010CB6C0, .bss, checksums]
+  - [0x010CB6C0, .bss, lairspawnqueue]
+  - [0x010CB6C0, .bss, code_A810]
 - name: fight
   dir: fight
-  type: bin
+  type: code
   start: 0x010CB6C0
   vram: 0x80386DD0
   # follows_vram: core2
   exclusive_ram_id: overlay
-  # subsegments:
-  # - [0x10A6FD0, c, fight] #DONE
-  # - [0x10A7150, c, chfinalboss] 
-  # - [0x10ACEA0, c, chbossjinjo] #DONE
-  # - [0x10ADE60, c, chbossjinjobase] #DONE
-  # - [0x10AE550, c, chstonejinjo] #DONE
-  # - [0x10AEBB0, c, chjinjonatorbase] #DONE
-  # - [0x10AF360, c, chspellbarrier] #DONE
-  # - [0x10AF770, c, chspellfireball] #DONE
-  # - [0x10B0820, c, code_9850] #DONE
-  # - [0x10B0D10, c, chjinjonator] #DONE
-  # - [0x10B1EA0, c, chbossshadow] #DONE
-  # - [0x10B1F60, .data, chfinalboss]
-  # - [0x10B23F0, .data, chbossjinjo]
-  # - [0x10B2570, .data, chbossjinjobase]
-  # - [0x10B25D0, .data, chstonejinjo]
-  # - [0x10B2620, .data, chjinjonatorbase]
-  # - [0x10B26B0, .data, chspellbarrier]
-  # - [0x10B26E0, .data, chspellfireball]
-  # - [0x10B29A0, .data, code_9850]
-  # - [0x10B2B90, .data, chjinjonator]
-  # - [0x10B2C70, .data, chbossshadow]
-  # - [0x10B2CA0, .rodata, chfinalboss]
-  # - [0x10B3060, .rodata, chbossjinjo]
-  # - [0x10B3110, .rodata, chbossjinjobase]
-  # - [0x10B3120, .rodata, chstonejinjo]
-  # - [0x10B3160, .rodata, chjinjonatorbase]
-  # - [0x10B3190, .rodata, chspellbarrier]
-  # - [0x10B31A0, .rodata, chspellfireball]
-  # - [0x10B31F0, .rodata, code_9850]
-  # - [0x10B3200, .rodata, chjinjonator]
-  # - [0x10B3310, .rodata, chbossshadow]
-  # - [0x10B3320, .bss, checksums]
-  # - [0x10B3320, .bss, fight]
-  # - [0x10B3320, .bss, chfinalboss]
-  # - [0x10B3320, .bss, chspellfireball]
-  # - [0x10B3320, .bss, chjinjonator]
+  subsegments:
+  - [0x010CB6C0, c, fight]
+  - [0x010CB840, c, chfinalboss]
+  - [0x010D15A0, c, chbossjinjo]
+  - [0x010D25E0, c, chbossjinjobase]
+  - [0x010D2CD0, c, chstonejinjo]
+  - [0x010D3330, c, chjinjonatorbase]
+  - [0x010D3AE0, c, chspellbarrier]
+  - [0x010D3F50, c, chspellfireball]
+  - [0x010D4F90, c, chgreenblast]
+  - [0x010D5480, c, chjinjonator]
+  - [0x010D6610, c, chbossshadow]
+  - [0x010D66D0, .data, chfinalboss]
+  - [0x010D6B60, .data, chbossjinjo]
+  - [0x010D6CE0, .data, chbossjinjobase]
+  - [0x010D6D40, .data, chstonejinjo]
+  - [0x010D6D90, .data, chjinjonatorbase]
+  - [0x010D6E20, .data, chspellbarrier]
+  - [0x010D6E50, .data, chspellfireball]
+  - [0x010D7110, .data, chgreenblast]
+  - [0x010D7300, .data, chjinjonator]
+  - [0x010D73E0, .data, chbossshadow]
+  - [0x010D7410, .rodata, chfinalboss]
+  - [0x010D77D0, .rodata, chbossjinjo]
+  - [0x010D7880, .rodata, chbossjinjobase]
+  - [0x010D7890, .rodata, chstonejinjo]
+  - [0x010D78D0, .rodata, chjinjonatorbase]
+  - [0x010D7900, .rodata, chspellbarrier]
+  - [0x010D7910, .rodata, chspellfireball]
+  - [0x010D7960, .rodata, chgreenblast]
+  - [0x010D7970, .rodata, chjinjonator]
+  - [0x010D7A80, .rodata, chbossshadow]
+  - [0x010D7A90, .bss, checksums]
+  - [0x010D7A90, .bss, fight]
+  - [0x010D7A90, .bss, chfinalboss]
+  - [0x010D7A90, .bss, chspellfireball]
+  - [0x010D7A90, .bss, chjinjonator]
 - name: CCW
   dir: CCW
   type: code

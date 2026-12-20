@@ -416,7 +416,7 @@ static void __gcquiz_advanceStateTo(enum gcquiz_state state){
             break;
 
         case GCQUIZ_STATE_6_SELECT_QUIZ_ANSWER:
-            item_set(ITEM_0_HOURGLASS_TIMER, sD_803830E0->quiz_question_time * 60 - 1);
+            item_set(ITEM_0_HOURGLASS_TIMER, SECONDS_TO_FRAMES(sD_803830E0->quiz_question_time) - 1);
             item_set(ITEM_6_HOURGLASS, TRUE);
             sD_803830E0->answer_cursor_cooldown = 0;
             sD_803830E0->answer_cursor_index = 1U;

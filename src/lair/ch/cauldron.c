@@ -176,14 +176,14 @@ void func_8038AC7C(Actor *this) {
     u32 sp28;
 
     if(
-        (gcdialog_getCurrentTextId() != 0xFAD)
+        (gcdialog_getCurrentTextId() != ASSET_FAD_DIALOG_DINGPOT_MEET)
         && subaddie_playerIsWithinSphereAndActive(this, 1200)
         && !fileProgressFlag_get(FILEPROG_FC_DEFEAT_GRUNTY)
     ) {
         this->lifetime_value += time_getDelta();
         if (35.0 < this->lifetime_value) {
-            sp2C = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? 0xFB7 : 0xFAE;
-            sp28 = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? 0xFBC : 0xFB7;
+            sp2C = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? ASSET_FB7_DIALOG_UNKNOWN : ASSET_FAE_DIALOG_UNKNOWN;
+            sp28 = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? ASSET_FBC_DIALOG_BOTTLES_OUT_OF_JIGGIES : ASSET_FB7_DIALOG_UNKNOWN;
             if (gcdialog_showDialog(sp2C + this->unk38_31, 0, NULL, NULL, NULL, NULL)) {
                 this->unk38_31++;
                 this->lifetime_value = 0.0f;
@@ -229,8 +229,8 @@ void chWarpCauldron_update(Actor *this) {
         this->velocity[0] = this->yaw;
         if (this->modelCacheIndex == ACTOR_2DB_DINGPOT) {
             if (fileProgressFlag_get(FILEPROG_F3_MET_DINGPOT)) {
-                sp4C = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? 0xFB7 : 0xFAE;
-                phi_v0 = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? 0xFBC : 0xFB7;
+                sp4C = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? ASSET_FB7_DIALOG_UNKNOWN : ASSET_FAE_DIALOG_UNKNOWN;
+                phi_v0 = (fileProgressFlag_get(FILEPROG_CF_HAS_ENTERED_FINAL_FIGHT)) ? ASSET_FBC_DIALOG_BOTTLES_OUT_OF_JIGGIES : ASSET_FB7_DIALOG_UNKNOWN;
                 this->lifetime_value = 35.0f;
                 this->unk38_31 = randi2(0, phi_v0 - sp4C);
             }

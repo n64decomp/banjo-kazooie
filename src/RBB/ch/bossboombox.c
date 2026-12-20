@@ -316,7 +316,9 @@ void chBossBoomBox_setState(Actor *this, s32 new_state){
     if(this->state == CH_BOSS_BOOM_BOX_STATE_2_HIDES_JIGGY){
         func_8025A58C(0, 4000);
         coMusicPlayer_playMusic(COMUSIC_62_RBB_BOOMBOX, -1);
+#if VERSION == VERSION_USA_1_0
         func_8025AABC(COMUSIC_62_RBB_BOOMBOX);
+#endif
         skeletalAnim_set(this->unk148, ASSET_146_ANIM_BOSS_BOOMBOX_APPEAR, 0.0f, 2.4f);
         skeletalAnim_setBehavior(this->unk148, SKELETAL_ANIM_2_ONCE);
         func_80324E38(0.0f, 3);
@@ -327,14 +329,14 @@ void chBossBoomBox_setState(Actor *this, s32 new_state){
         timed_playSfx(1.8f, SFX_6C_LOCKUP_CLOSING, 1.0f, 0x7d00);
         if(volatileFlag_get(VOLATILE_FLAG_2_FF_IN_MINIGAME)){
             item_set(ITEM_6_HOURGLASS, 1);
-            item_set(ITEM_0_HOURGLASS_TIMER, 0x1067);
+            item_set(ITEM_0_HOURGLASS_TIMER, SECONDS_TO_FRAMES(70) - 1);
             timed_exitStaticCamera(2.4f);
             func_80324E38(2.4f, 0);
             timedFunc_set_2(2.4f, (GenFunction_2)RBB_func_8038C370, (s32)this->marker, 3);
         }
         else{//L8038CEFC
             timedFunc_set_3(2.4f, (GenFunction_3)comusic_8025AB44, COMUSIC_62_RBB_BOOMBOX, 8000, 300);
-            func_80324DBC(2.4f, VER_SELECT(ASSET_B9E_DIALOG_BOSS_BOOM_BOX_MEET, 0x973, 0, 0), 4, NULL, this->marker, func_8038CB34, func_8038CB68);
+            func_80324DBC(2.4f, ASSET_B9E_DIALOG_BOSS_BOOM_BOX_MEET, 4, NULL, this->marker, func_8038CB34, func_8038CB68);
         }
     }//L8038CF60
 
@@ -381,7 +383,7 @@ void chBossBoomBox_setState(Actor *this, s32 new_state){
                 }
                 else{//L8038D220
                     timedFunc_set_3(0.0f, (GenFunction_3)chbossboombox_respawnJiggy,  (s32)this->position_x, (s32)this->position_y, (s32)this->position_z);
-                    gcdialog_showDialog(VER_SELECT(ASSET_B9F_DIALOG_BOSS_BOOM_BOX_COMPLETE, 0x974, 0, 0), 4, 0, 0, 0, 0);
+                    gcdialog_showDialog(ASSET_B9F_DIALOG_BOSS_BOOM_BOX_COMPLETE, 4, 0, 0, 0, 0);
                 }
             }//L8038D278
         }

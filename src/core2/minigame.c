@@ -121,11 +121,11 @@ void __chMinigame_setState(Actor *this, u32 arg1) {
                 func_80347A14(0);
             }
             if (volatileFlag_get(this->unk10_12 + 6) == 0) {
-                func_80324DBC(2.0f, this->unk10_12 + 0x1026, 0xA2, NULL, this->marker, __chMinigame_textCallback1, __chMinigame_transformToCroc);
+                func_80324DBC(2.0f, this->unk10_12 + ASSET_1026_DIALOG_FF_UNKNOWN, 0xA2, NULL, this->marker, __chMinigame_textCallback1, __chMinigame_transformToCroc);
                 volatileFlag_set(this->unk10_12 + 6, 1);
                 this->unk138_23 = TRUE;
             } else {
-                func_80324DBC(2.0f, 0xD38, 0x20, NULL, this->marker, __chMinigame_textCallback1, NULL);
+                func_80324DBC(2.0f, ASSET_D38_DIALOG_BOTTLES_ALL_MOVES_LEARNED, 0x20, NULL, this->marker, __chMinigame_textCallback1, NULL);
             }
             break;
         case MINIGAME_STATE_2_IN_PROGESS:

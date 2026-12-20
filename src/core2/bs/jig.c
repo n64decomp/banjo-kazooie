@@ -120,17 +120,17 @@ void bsjig_jiggy_end(void){
         if( jiggyscore_total() == 2
             && gsworld_getMap() == MAP_2_MM_MUMBOS_MOUNTAIN
         ){
-            sp2C = VER_SELECT(0xb51, 0x96f, 0, 0);
+            sp2C = ASSET_B51_DIALOG_BOTTLES_HOW_TO_EXIT_LEVEL;
             sp28 = 0xe;
         }
         else{//L802B0E34
             switch(sp24){
                 case 0x13:
-                    sp2C = VER_SELECT(ASSET_A16_DIALOG_LOCKUP_GRUNTY_RESPONSE, 0x916, 0, 0);
+                    sp2C = ASSET_A16_DIALOG_LOCKUP_GRUNTY_RESPONSE;
                     break;
                 case 0x17:
                     if(!levelSpecificFlags_get(LEVEL_FLAG_0_CC_TOKEN_TOOTH_OPEN) || !levelSpecificFlags_get(LEVEL_FLAG_1_CC_JIGGY_TOOTH_OPEN))
-                        sp2C = VER_SELECT(ASSET_D2D_DIALOG_CLANKER_COLLECT_JIGGY, 0xa00, 0, 0);
+                        sp2C = ASSET_D2D_DIALOG_CLANKER_COLLECT_JIGGY;
                     break;
             }
         }//L802B0E88

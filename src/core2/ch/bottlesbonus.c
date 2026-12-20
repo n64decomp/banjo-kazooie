@@ -57,13 +57,13 @@ void chBottlesBonus_update(Actor *this);
 /* .data */
 Struct_core2_560F0_0 D_803681A0[] = {
     { 0, 0x000, 0, 0x211},
-    {99, VER_SELECT(0xE27, 0xA69, 0, 0), 0, 0x2C1},
-    {99, VER_SELECT(0xE29, 0xA6B, 0, 0), 0, 0x2C2},
-    {99, VER_SELECT(0xE2B, 0xA6D, 0, 0), 0, 0x2C9},
-    {99, VER_SELECT(0xE2D, 0xA6F, 0, 0), 0, 0x2C3},
-    {99, VER_SELECT(0xE2F, 0xA71, 0, 0), 0, 0x2C4},
-    {99, VER_SELECT(0xE31, 0xA73, 0, 0), 0, 0x2C5},
-    {75, VER_SELECT(0xE34, 0xA76, 0, 0), 0, 0x007}
+    {99, ASSET_E27_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x2C1},
+    {99, ASSET_E29_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x2C2},
+    {99, ASSET_E2B_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x2C9},
+    {99, ASSET_E2D_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x2C3},
+    {99, ASSET_E2F_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x2C4},
+    {99, ASSET_E31_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x2C5},
+    {75, ASSET_E34_DIALOG_BOTTLES_BONUS_UNKNOWN, 0, 0x007}
 };
 
 ActorAnimationInfo chBottlesBonusAnimations[] ={
@@ -432,7 +432,7 @@ void chBottlesBonus_startTimer(ActorMarker *arg0, enum asset_e arg1, s32 arg2) {
     actor->state = 4;
     actor->lifetime_value = 0.0f;
     timedFunc_set_2(0.25f, (GenFunction_2)item_set, ITEM_6_HOURGLASS, TRUE);
-    timedFunc_set_2(0.25f, (GenFunction_2)item_set, ITEM_0_HOURGLASS_TIMER, D_803681A0[chBottleBonusPuzzleIndex + 1].time_seconds * 60 - 1);
+    timedFunc_set_2(0.25f, (GenFunction_2)item_set, ITEM_0_HOURGLASS_TIMER, SECONDS_TO_FRAMES(D_803681A0[chBottleBonusPuzzleIndex + 1].time_seconds) - 1);
 }
 
 void chBottlesBonus_update(Actor *this) {
@@ -527,9 +527,9 @@ void chBottlesBonus_update(Actor *this) {
             break;
         case 4:
             if (this->lifetime_value > 2.0) {
-                func_8025AEA0(COMUSIC_94_BBONUS, ((item_getCount(ITEM_0_HOURGLASS_TIMER) * 0x201D2) / (s32) ((D_803681A0[chBottleBonusPuzzleIndex + 1].time_seconds * 60) - 1)) + 330000);
+                func_8025AEA0(COMUSIC_94_BBONUS, ((item_getCount(ITEM_0_HOURGLASS_TIMER) * 0x201D2) / (s32) (SECONDS_TO_FRAMES(D_803681A0[chBottleBonusPuzzleIndex + 1].time_seconds) - 1)) + 330000);
                 if ((item_getCount(ITEM_6_HOURGLASS) == 0) && (chBottlesBonusCursor_isPuzzleCompleted() == 0)) {
-                    chBottlesBonus_lose(&D_8037DCC9, 0xE26);
+                    chBottlesBonus_lose(&D_8037DCC9, ASSET_E26_DIALOG_BOTTLES_BONUS_UNKNOWN);
                 }
             }
             break;

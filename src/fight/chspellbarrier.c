@@ -65,7 +65,11 @@ void chspellbarrier_update(Actor *this) {
         actor_collisionOn(this);
         local->unk0 = 0;
         local->unk4 = 1;
+#if VERSION == VERSION_USA_1_0
         this->depth_mode = 0;
+#else
+        this->depth_mode = MODEL_RENDER_DEPTH_COMPARE;
+#endif
         this->scale = 0.0f;
         this->unk44_31 = func_8030ED2C(SFX_142_GRUNTY_LAUGH_3, 3);
         func_8030DB04(this->unk44_31, 32000, this->position, 4000.0f, 12000.0f);
@@ -124,4 +128,14 @@ void chspellbarrier_update(Actor *this) {
             actor_setOpacity(this, local->unk0);
         }
     }
+}
+
+void fight_setPositionWithDisplacement(ActorMarker *marker, f32 *position) {
+    Actor *actor;
+
+    actor = marker_getActor(marker);
+    actor->position_x = position[0];
+    actor->position_y = position[1];
+    actor->position_z = position[2];
+    actor->position_y = actor->position_y + 210.0f;
 }

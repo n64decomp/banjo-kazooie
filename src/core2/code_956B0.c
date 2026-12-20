@@ -721,6 +721,9 @@ void warp_rbbExitBoomBoxContainer(s32 arg0, s32 arg1) {
 }
 
 void warp_rbbExitBossBoomBoxRoom(s32 arg0, s32 arg1) {
+#if VERSION == VERSION_PAL
+    func_8025AABC(COMUSIC_62_RBB_BOOMBOX);
+#endif
     _func_8031CC8C(arg0, MAP_31_RBB_RUSTY_BUCKET_BAY, WARP_RBB_C_AFTER_BOSS);
 }
 

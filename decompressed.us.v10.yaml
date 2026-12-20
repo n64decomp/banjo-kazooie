@@ -2251,7 +2251,7 @@ segments:
   - [0x10AE550, c, chstonejinjo]
   - [0x10AEBB0, c, chjinjonatorbase]
   - [0x10AF360, c, chspellbarrier]
-  - [0x10AF770, c, chspellfireball]
+  - [0x10AF7C0, c, chspellfireball]
   - [0x10B0820, c, chgreenblast]
   - [0x10B0D10, c, chjinjonator]
   - [0x10B1EA0, c, chbossshadow]

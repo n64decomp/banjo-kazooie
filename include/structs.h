@@ -252,6 +252,12 @@ typedef struct struct_14_s{
     void (*unk18)(struct actorMarker_s *, s32, s32);
     void (*unk1C)(struct actorMarker_s *, s32, s32);
     s32 unk20;
+#if VERSION == VERSION_PAL
+    u8 unk24;
+    u8 unk25;
+    u8 unk26;
+    u8 pad27;
+#endif
 }struct14s;
 
 typedef struct struct_15_s{

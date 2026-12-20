@@ -60,7 +60,11 @@ void func_80322130(Struct_core2_9B180_0 *arg0) {
             FUNC_8030E624(SFX_A_BANJO_LANDING_05, 1.0f, 32000);
             return;
         }
+#if VERSION == VERSION_USA_1_0
         sp1C[1] = D_80383334;
+#else
+        sp1C[1] = D_80383334 - 1.0f;
+#endif
         func_8028FAB0(sp1C);
         ncDynamicCamera_setState(6);
     }

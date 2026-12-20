@@ -61,16 +61,6 @@ static u8 sFightPlayerHitBySpellInPhase4;
 static u8 sFightPlayerHitBySpellInPhase5;
 static u8 sFightLastSpellFired; // The big green spell that Gruntilda fires before she falls off the tower
 
-void fight_setPositionWithDisplacement(ActorMarker *marker, f32 *position) {
-    Actor *actor;
-
-    actor = marker_getActor(marker);
-    actor->position_x = position[0];
-    actor->position_y = position[1];
-    actor->position_z = position[2];
-    actor->position_y = actor->position_y + 210.0f;
-}
-
 void fight_createSpriteParticles(f32 position[3], s32 count, enum asset_e sprite, f32 position_range[6], f32 acceleration_range[6], f32 velocity_range[6], f32 scale_range[4], f32 lifetime_range[4], f32 fade[2]) {
     ParticleEmitter *pCtrl = partEmitMgr_newEmitter(count);
     particleEmitter_setSprite(pCtrl, sprite);
@@ -105,7 +95,9 @@ void fight_createAnimatedSpriteParticles(f32 position[3], enum asset_e sprite, s
     particleEmitter_setSpawnIntervalRange(pCtrl, lifetime_range[0], lifetime_range[1]);
     particleEmitter_setParticleLifeTimeRange(pCtrl, lifetime_range[2], lifetime_range[3]);
     particleEmitter_setFade(pCtrl, fade[0], fade[1]);
+#if VERSION == VERSION_USA_1_0
     particleEmitter_setDrawMode(pCtrl, PART_EMIT_NO_DEPTH);
+#endif
     particleEmitter_func_802EFA78(pCtrl, 1);
     particleEmitter_emitN(pCtrl, count);
 }
@@ -123,7 +115,9 @@ void fight_createSmokeParticles(f32 position[3], s32 count, f32 *lifetime_and_sp
     particleEmitter_setSpawnIntervalRange(pCtrl, lifetime_and_spawn_range[0], lifetime_and_spawn_range[1]);
     particleEmitter_setParticleLifeTimeRange(pCtrl, lifetime_and_spawn_range[2], lifetime_and_spawn_range[3]);
     particleEmitter_setFade(pCtrl, 0.05f, 0.1f);
+#if VERSION == VERSION_USA_1_0
     particleEmitter_setDrawMode(pCtrl, PART_EMIT_NO_DEPTH);
+#endif
     particleEmitter_func_802EFA78(pCtrl, 1);
     particleEmitter_emitN(pCtrl, count);
 }

@@ -4,6 +4,7 @@
 #include <ultra64.h>
 #include "bool.h"
 #include "enums.h"
+#include "version.h"
 
 #include "core2/animationfile.h"
 #include "core2/anim/commoncache.h"
@@ -34,6 +35,8 @@
 #include "core2/animtexturecache.h"
 #include "core2/fla.h"
 #include "core2/model.h"
+
+#define SECONDS_TO_FRAMES(x) ((s32) (x * FRAMERATE))
 
 //void *actors_appendToSavestate(void *savestate_begin_ptr, void *savestate_end_ptr);
 void actors_applyFromSavestate(void *savestate_ptr, ActorListSaveState *savestate_actorlist_ptr);
