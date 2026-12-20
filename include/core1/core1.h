@@ -15,6 +15,7 @@
 #include "core1/depthbuffer.h"
 #include "core1/eeprom.h"
 #include "core1/framebufferdraw.h"
+#include "core1/gc/debugdraw.h"
 #include "core1/glcrc.h"
 #include "core1/initthread.h"
 #include "core1/lookup.h"
