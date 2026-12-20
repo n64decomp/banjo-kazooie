@@ -267,7 +267,7 @@ void chBottlesBonusCursor_update(Actor *this) {
         if ( (sp5C->button & START_BUTTON) && !(D_8037E5C0.prev_button & START_BUTTON) 
             && chBottlesBonus_getState() == 4
         ) {
-            chBottlesBonus_lose(&D_8037DCC8, 0xE25);
+            chBottlesBonus_lose(&D_8037DCC8, ASSET_E25_DIALOG_BOTTLES_BONUS_UNKNOWN);
         }
 
         if(this->state == 2 || this->state == 3 || this->state == 4){

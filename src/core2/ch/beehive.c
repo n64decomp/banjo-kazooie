@@ -35,8 +35,8 @@ void chBeehive_die(ActorMarker *this, ActorMarker *other){
     SPAWNQUEUE_ADD_ACTOR_F32(ACTOR_4C_STEAM, actor->position[0], actor->position[1], actor->position[2]);
     SPAWNQUEUE_ADD_ACTOR_F32(ACTOR_4A_WOOD_EXPLOSION, actor->position[0], actor->position[1], actor->position[2]);
     actor->marker->propPtr->unk8_3 = 0;
-    func_803115C4(VER_SELECT(ASSET_D96_DIALOG_BEEHIVE_MEET, 0x0A14, 0, 0));
-    func_803115C4(VER_SELECT(ASSET_DA6_DIALOG_BEEHIVE_WITH_BEES, 0x0A24, 0, 0));
+    func_803115C4(ASSET_D96_DIALOG_BEEHIVE_MEET);
+    func_803115C4(ASSET_DA6_DIALOG_BEEHIVE_WITH_BEES);
 }
 
 void chBeehive_update(Actor *this){
@@ -63,7 +63,7 @@ void chBeehive_update(Actor *this){
             ){
                 if(player_movementGroup() == BSGROUP_0_NONE || player_movementGroup() == BSGROUP_8_TROT){
                     if( player_getTransformation() == TRANSFORM_1_BANJO
-                        && gcdialog_showDialog(VER_SELECT(ASSET_D96_DIALOG_BEEHIVE_MEET, 0xA14, 0, 0), 0, NULL, NULL, NULL, 0)
+                        && gcdialog_showDialog(ASSET_D96_DIALOG_BEEHIVE_MEET, 0, NULL, NULL, NULL, 0)
                     ){
                         fileProgressFlag_set(FILEPROG_D_BEEHIVE_TEXT, 1);
                     }

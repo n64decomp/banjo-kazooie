@@ -91,7 +91,10 @@ u32 func_8034A054(void){
 void demo_load(enum map_e map, s32 demo_id){
     if(D_803860D4)
         demo_free();
-    D_803860D4 = assetcache_get(0x504 + map_getLevel(map) + demo_id*0xD);
+#if VERSION == VERSION_PAL
+    demo_id += 4;
+#endif
+    D_803860D4 = assetcache_get(VER_SELECT(0x504, 0x404, 0, 0) + map_getLevel(map) + demo_id*0xD);
     func_80349FB0(D_803860D4->inputs, func_8033B678() - sizeof(DemoFileHeader), 0);
 }
 

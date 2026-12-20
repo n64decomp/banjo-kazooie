@@ -43,8 +43,10 @@
 
 #if VERSION == VERSION_PAL
 #define FRAMERATE 50
+#define NUM_LANGUAGES 3
 #else
 #define FRAMERATE 60
+#define NUM_LANGUAGES 1
 #endif
 
 #endif // __BANJO_KAZOOIE_VERSION_H__

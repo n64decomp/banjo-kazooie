@@ -7,10 +7,6 @@
 
 #include "core2/ch/snacker.h"
 
-// ToDo: move to assets_e
-#define SNACKER_BB_DIALOG_0 VER_SELECT(0xe26, 0xa68, 0, 0)
-#define SNACKER_BB_DIALOG_1 VER_SELECT(0xe33, 0xa75, 0, 0)
-
 void ncba1p_getZoomedInRotation(f32 *);
 
 extern u8  D_8037DCCA;
@@ -82,7 +78,7 @@ static SnackerCtlState _snackerctl_update_bottles_bonus(void){
         return 0;
 
     if(func_8034BB48() && chBottlesBonus_getPuzzleIndex() != 7){
-        gcdialog_showDialog(SNACKER_BB_DIALOG_0 + (chBottlesBonus_getPuzzleIndex() << 1), 6, D_80363610, NULL, NULL, NULL);
+        gcdialog_showDialog(ASSET_E26_DIALOG_BOTTLES_BONUS_UNKNOWN + (chBottlesBonus_getPuzzleIndex() << 1), 6, D_80363610, NULL, NULL, NULL);
     }
     if(!func_8028F25C() && func_80321960() == 3)
         func_803219F4(1);
@@ -92,7 +88,7 @@ static SnackerCtlState _snackerctl_update_bottles_bonus(void){
             if(chBottlesBonus_getPuzzleIndex() == 6){
                 if(!D_8037DCCC){
                     func_8028F94C(4, &D_80363610);
-                    gcdialog_showDialog(SNACKER_BB_DIALOG_1, 0x6, D_80363610, NULL, func_8028A584, NULL);
+                    gcdialog_showDialog(ASSET_E33_DIALOG_BOTTLES_BONUS_UNKNOWN, 0x6, D_80363610, NULL, func_8028A584, NULL);
                 }
             }//L8028A70C
             else if(chBottlesBonus_getPuzzleIndex() == 7){

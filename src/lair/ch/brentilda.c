@@ -116,7 +116,7 @@ void chBrentilda_update(Actor *this) {
     }
 
     if (!this->volatile_initialized) {
-        local->unk0 = this->actorTypeSpecificField*3 + 0x1080;
+        local->unk0 = this->actorTypeSpecificField*3 + ASSET_1080_DIALOG_UNKNOWN;
         this->volatile_initialized = TRUE;
     }
 

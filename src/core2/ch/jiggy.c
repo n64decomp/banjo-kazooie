@@ -80,10 +80,24 @@ void destroyJiggy(Actor *this, s32 jiggyFlag, s32 timerRunningFlag, s32 cameraId
     progressDialog_setAndTriggerDialog_0(dialogFlag);
     timedFunc_set_4(0.6f, (GenFunction_4)spawnJiggyDestroyedEffects, (s32)this->position[0], (s32)this->position[1], (s32)this->position[2], switchPressedFlag);
     timedFunc_set_2(0.6f, (GenFunction_2)playJiggyDestroyedSoundsAndReset, (s32)this->marker, resetSwitchFlag);
+#if VERSION == VERSION_USA_1_0
     timedFunc_set_0(1.0f, (GenFunction_0)func_802BE720);
+#else
+    if (chjiggy_getJiggyId(this) == JIGGY_25_BGS_MAZE) {
+        timedFunc_set_0(1.0f, (GenFunction_0)func_802BE720);
+    }
+#endif
     timedFunc_set_1(3.9f, (GenFunction_1)resetFlag, switchPressedFlag);
     mapSpecificFlags_set(jiggyFlag, TRUE);
 }
+
+#if VERSION == VERSION_PAL
+void chjiggy_func_802C7DA4_pal(Actor *this, s32 jiggy_flag, s32 timer_running_flag) {
+    if (mapSpecificFlags_get(jiggy_flag) && mapSpecificFlags_get(timer_running_flag) && (item_getCount(ITEM_0_HOURGLASS_TIMER) == 0)) {
+        mapSpecificFlags_set(jiggy_flag, FALSE);
+    }
+}
+#endif
 
 void chjiggy_updateRotation(Actor *this) {
     f32 delta = time_getDelta();
@@ -135,6 +149,20 @@ void chjiggy_update(Actor *this) {
             }
         }
     }
+
+#if VERSION == VERSION_PAL
+    if (!this->volatile_initialized) {
+        switch (chjiggy_getJiggyId(this)) {
+            case JIGGY_20_BGS_ELEVATED_WALKWAY:
+                chjiggy_func_802C7DA4_pal(this, BGS_SPECIFIC_FLAG_4_WALKWAY_JIGGY, BGS_SPECIFIC_FLAG_3_WALKWAY_JIGGY_TIMER_RUNNING);
+                break;
+            case JIGGY_25_BGS_MAZE:
+                chjiggy_func_802C7DA4_pal(this, BGS_SPECIFIC_FLAG_D_MAZE_JIGGY, BGS_SPECIFIC_FLAG_C_MAZE_JIGGY_TIMER_RUNNING);
+                break;
+        }
+        this->volatile_initialized = TRUE;
+    }
+#endif
 
     switch (this->state) {
         case JIGGY_STATE_1_INIT:

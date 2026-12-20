@@ -585,11 +585,29 @@ static int __get_str_print_len(u8 *arg0, s32 len){
      return phi_v1;
 }
 
+#if VERSION != VERSION_PAL
 static s32 _gczoombox_findLineBreak(char *string, s32 line_length){
      s32 i;
      for(i = gczoombox_strlen(string); (line_length < (__get_str_print_len(string, i)) || (' ' != string[i] )); i--);
      return i;
 }
+#else
+static s32 _gczoombox_findLineBreak(char *string, s32 line_length, s32 *arg2) {
+     s32 i, print_len;
+
+     i = gczoombox_strlen(string);
+     *arg2 = TRUE;
+     print_len = __get_str_print_len(string, i);
+
+     if (line_length >= print_len) {
+         *arg2 = FALSE;
+         return i;
+     }
+     
+     for (; line_length < print_len || (' ' != string[i]); print_len = __get_str_print_len(string, --i));
+     return i;
+}
+#endif
 
 void func_8031594C(GcZoombox * this, u8 *str, s32 arg2, s32 arg3){
      s32 s0; 
@@ -1058,6 +1076,10 @@ void gczoombox_update(GcZoombox *this){
      s32 sp48;
      f32 sp44;
      f32 tmp_f0;
+#if VERSION == VERSION_PAL
+     s32 tmp_pal;
+#endif
+
      sp48 = time_getDeltaReal_frames();
      if(this == NULL)
           return;
@@ -1084,13 +1106,21 @@ void gczoombox_update(GcZoombox *this){
                     this->unk166 = ((this->unk1A4_19) ? 0x11 : 0x14) * this->unk198 + this->unk164;
                }
                this->unk15C = gczoombox_strlen(this->unk160);
-               if(this->unk15C >= 24){
+#if VERSION != VERSION_PAL
+               if (this->unk15C >= 24) {
                     this->unk15C = _gczoombox_findLineBreak(this->unk160, 24);
                     this->unk15D = 1;
-               }
-               else{
+               } else {
                     this->unk15D = 0;
                }
+#else
+               if (this->unk15C >= (this->unk1A4_9 ? 30 : 24)) {
+                    this->unk15C = _gczoombox_findLineBreak(this->unk160, (this->unk1A4_9 ? 30 : 24), &tmp_pal);
+                    this->unk15D = tmp_pal;
+               } else {
+                    this->unk15D = 0;
+               }
+#endif
                func_803153A8(this->unk160, this->unk60, 0, this->unk15C);
                this->unk60[this->unk15C] = 0;
                if(!this->unk15D){
@@ -1421,6 +1451,7 @@ GcZoombox *gczoombox_new(s32 y, GcZoomboxSprite portrait_id, s32 arg2, s32 arg3,
     this->unk19C = 0.0f;
     this->unk1A0 = 0.0333333351f;
         
+#if VERSION != VERSION_PAL
     this->unk1A4_31 =\
     this->unk1A4_30 =\
     this->unk1A4_29 =\
@@ -1437,6 +1468,25 @@ GcZoombox *gczoombox_new(s32 y, GcZoomboxSprite portrait_id, s32 arg2, s32 arg3,
     this->unk1A4_15 =\
     this->unk1A4_14 =\
     this->unk1A4_13 = 0;
+#else
+    this->unk1A4_31 =\
+    this->unk1A4_30 =\
+    this->unk1A4_29 =\
+    this->unk1A4_28 =\
+    this->unk1A4_27 =\
+    this->unk1A4_26 =\
+    this->unk1A4_25 =\
+    this->unk1A4_23 =\
+    this->unk1A4_22 =\
+    this->unk1A4_21 =\
+    this->unk1A4_20 =\
+    this->unk1A4_17 =\
+    this->unk1A4_16 =\
+    this->unk1A4_15 =\
+    this->unk1A4_14 =\
+    this->unk1A4_13 =\
+    this->unk1A4_9 = 0;
+#endif
     
     this->unk1A4_11 = this->highlighted = 1;
 
@@ -1445,7 +1495,7 @@ GcZoombox *gczoombox_new(s32 y, GcZoomboxSprite portrait_id, s32 arg2, s32 arg3,
     this->anim_ctrl = anctrl_new(0);
     anctrl_reset(this->anim_ctrl);
     anctrl_setIndex(this->anim_ctrl, ASSET_138_ANIM_ZOOMBOX);
-    anctrl_start(this->anim_ctrl, "gczoombox.c", 0x6fd);
+    anctrl_start(this->anim_ctrl, "gczoombox.c", VER_SELECT(0x6FD, 0x70D, 0, 0));
 
     gczoombox_func_803184C8(this, 15.0f, 5, 2, 0.4f, 0, 0); //gczoombox_func_803184C8(this, 15.0f, 5, 2, D_80378940, 0, 0);
     this->unk176 = D_8036C6C0[portrait_id].unk2;

@@ -1299,7 +1299,7 @@ void lair_func_8038E0B0(void) {
                 code_73640_printItemCount(ITEM_16_LIFE);
                 if (ff_tile_type != FFTT_0_NIL) {
                     ff_progress_flag = ff_tile_type - 1 + FILEPROG_55_FF_BK_SQUARE_INSTRUCTIONS;
-                    if (!fileProgressFlag_get(ff_progress_flag) && gcdialog_showDialog(ff_tile_type + 0x101E, 0, NULL, NULL, NULL, NULL)) {
+                    if (!fileProgressFlag_get(ff_progress_flag) && gcdialog_showDialog(ff_tile_type + ASSET_101E_DIALOG_FF_TILE_BASE, 0, NULL, NULL, NULL, NULL)) {
                         fileProgressFlag_set(ff_progress_flag, TRUE);
                     }
                     if ((ff_tile_type == FFTT_6_SKULL) && (item_getCount(ITEM_16_LIFE) == 1)) {

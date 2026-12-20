@@ -35,6 +35,14 @@ void chGrimlet_setState(Actor *this, s32 next_state){
     ActorLocal_RBB_1FC0 *local = (ActorLocal_RBB_1FC0 *)&this->local;
     
     local->unk5 = 0;
+
+#if VERSION == VERSION_PAL
+    if ((this->state != CH_GRIMLET_STATE_0_NOT_INIT) && (next_state == CH_GRIMLET_STATE_1_UNK)) {
+        skeletalAnim_set(this->unk148, ASSET_137_ANIM_GRIMLET_ATTACK, 0.0f, 0.8f);
+        skeletalAnim_setBehavior(this->unk148, SKELETAL_ANIM_4_STOPPED);
+    }
+#endif
+
     if(next_state == CH_GRIMLET_STATE_2_UNK){
         FUNC_8030E624(SFX_66_BIRD_AUUGHH, 0.6f, 32675);
         skeletalAnim_set(this->unk148, ASSET_137_ANIM_GRIMLET_ATTACK, 0.0f, 0.8f);
@@ -175,7 +183,11 @@ void chGrimlet_update(Actor *this){
     if(this->state == CH_GRIMLET_STATE_2_UNK){
         skeletalAnim_getProgressRange(this->unk148, &prev_anim_progress, &curr_anim_progress);
         if(0.6 <= curr_anim_progress)
+#if VERSION == VERSION_USA_1_0
             tmp_f2 = 1.0 - 2 * (curr_anim_progress - 0.6);
+#else
+            tmp_f2 = 1.0 - ((curr_anim_progress - 0.6) / 0.4);
+#endif
         else
             tmp_f2 = curr_anim_progress * 1.6666666666666667;
         //L80388B34

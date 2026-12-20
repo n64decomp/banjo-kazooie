@@ -368,7 +368,7 @@ void __chSmBottles_talk(Actor *this) {
                 }
                 else {//L80389780
                     __chSmBottles_setHasUsedSpiralMountainAbilities();
-                    text_id = fileProgressFlag_get(FILEPROG_DB_SKIPPED_TUTORIAL) ? 0xe1e : 0xe13;
+                    text_id = fileProgressFlag_get(FILEPROG_DB_SKIPPED_TUTORIAL) ? ASSET_E1E_DIALOG_BOTTLES_UNKNOWN : ASSET_E13_DIALOG_UNKNOWN;
                     mapSpecificFlags_set(SM_SPECIFIC_FLAG_F, TRUE);
                 } //L803897B4
 

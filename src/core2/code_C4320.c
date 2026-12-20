@@ -221,7 +221,11 @@ void func_8034B8C0(enum map_e map_id, s32 demo_id) {
         volatileFlag_set(VOLATILE_FLAG_1F_IN_CHARACTER_PARADE, 1);
         game_setKeepLevelState();
     }
+#if VERSION == VERSION_USA_1_0
     if ((demo_id == 0x5B) || (demo_id == 0x5F)) {
+#else
+    if ((demo_id == 0x5B) || (demo_id == 0x5E) || (demo_id == 0x5F) || (demo_id == 0x62)) {
+#endif
         sns_backup_items_and_unlock_all();
     }
 }

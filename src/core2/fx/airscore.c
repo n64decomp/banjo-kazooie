@@ -123,12 +123,12 @@ s32 fxairscore_time_to_count(s32 time) {
     s32 var_v0;
 
     var_v0 = (time != 0) ? 1 : 0;
-    minutes = (((s32) (6*time) / 60) / 60) + var_v0;
+    minutes = (((s32) (6*time) / FRAMERATE) / 60) + var_v0;
     return MIN(6, minutes);
 }
 
 s32 fxairscore_count_to_time(s32 count) {
-    return (s32) (count * 60 * 60) / 6;
+    return (s32) (count * FRAMERATE * 60) / 6;
 }
 
 void fxairscore_update(enum item_e item_id, struct7s *arg1) {

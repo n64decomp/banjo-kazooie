@@ -212,13 +212,29 @@ static void leveloverlay_TTC_update(void) {
 
 static void leveloverlay_TTC_unk14(s32 arg0, s32 arg1) {}
 
-static void leveloverlay_SM_draw(Gfx **gfx, Mtx **mtx, Vtx **vtx) {}
+static void leveloverlay_SM_draw(Gfx **gfx, Mtx **mtx, Vtx **vtx) {
+#if VERSION == VERSION_PAL
+    func_8038B644_pal(gfx, mtx, vtx);
+#endif
+}
 
-static void leveloverlay_SM_release(void) {}
+static void leveloverlay_SM_release(void) {
+#if VERSION == VERSION_PAL
+    func_8038B610_pal();
+#endif
+}
 
-static void leveloverlay_SM_init(void) {}
+static void leveloverlay_SM_init(void) {
+#if VERSION == VERSION_PAL
+    func_8038B5C4_pal();
+#endif
+}
 
-static void leveloverlay_SM_update(void) {}
+static void leveloverlay_SM_update(void) {
+#if VERSION == VERSION_PAL
+    func_8038B654_pal();
+#endif
+}
 
 static void leveloverlay_SM_unk14(s32 arg0, s32 arg1) {}
 

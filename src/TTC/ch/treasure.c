@@ -24,7 +24,7 @@ static void __chTreasure_die(ActorMarker *marker, ActorMarker *otherMarker){
     Actor *this = marker_getActor(marker);
     SPAWNQUEUE_ADD_ACTOR_F32(0x4C, this->position[0], this->position[1], this->position[2]);
     func_802EE278(this, 3, 0xf, 0x3C, 0.2f, 1.2f);
-    func_803115C4(VER_SELECT(0xA19, 0x919, 0, 0));
+    func_803115C4(ASSET_A19_DIALOG_TREASUREHUNT_SECOND_STEP);
     jiggy_spawn(JIGGY_11_TTC_RED_X, this->position);
     marker_despawn(marker);
 }

@@ -865,6 +865,12 @@ void func_802D520C(Gfx **gfx, Mtx **mtx, Vtx **vtx){
     if(volatileFlag_get(VOLATILE_FLAG_1) && gsworld_getMap() != MAP_8E_GL_FURNACE_FUN){
         gcquiz_draw(gfx, mtx, vtx);
     }
+
+#if VERSION == VERSION_PAL
+    if (gsworld_getMap() == MAP_91_FILE_SELECT) {
+        gcquiz_draw(gfx, mtx, vtx);
+    }
+#endif
 }
 
 void func_802D5260(void) {
@@ -1090,13 +1096,13 @@ void func_802D5628(void){
         func_802D5178(LEVEL_FLAG_3F_LAIR_GRUNTY_DOOR_OPEN, 0xE2, 0x40, MAP_93_GL_DINGPOT,  0x10, 0xA, ACTOR_2E5_LARGE_DOOR_TO_FINAL_BATTLE,   0x28);
         if(volatileFlag_get(VOLATILE_FLAG_18)){
             if(!fileProgressFlag_get(FILEPROG_99_PAST_50_NOTE_DOOR_TEXT)){
-                gcdialog_showDialogConditional(0xF75, 0xE, NULL, NULL, NULL, NULL, func_802D5140);
+                gcdialog_showDialogConditional(ASSET_F75_DIALOG_UNKNOWN, 0xE, NULL, NULL, NULL, NULL, func_802D5140);
                 fileProgressFlag_set(FILEPROG_99_PAST_50_NOTE_DOOR_TEXT, TRUE);
                 volatileFlag_set(VOLATILE_FLAG_18, 0);
             }
             else{//L802D5DD8
                 if(!volatileFlag_get(VOLATILE_FLAG_16)){
-                    gcdialog_showDialogConditional(0xF77, 0x4, NULL, NULL, NULL, NULL, func_802D5140);
+                    gcdialog_showDialogConditional(ASSET_F77_DIALOG_UNKNOWN, 0x4, NULL, NULL, NULL, NULL, func_802D5140);
                     volatileFlag_set(VOLATILE_FLAG_18, 0);
                 }
             }
@@ -1112,18 +1118,18 @@ void func_802D5628(void){
                     D_8037DE04 += time_getDelta();
                     if(D_80367680 < D_8037DE04 && !volatileFlag_get(VOLATILE_FLAG_16)){
                         if(fileProgressFlag_get(FILEPROG_A6_FURNACE_FUN_COMPLETE)){
-                            sp4C = 0xF9D;
+                            sp4C = ASSET_F9D_DIALOG_UNKNOWN;
                         }
                         else{
-                            sp4C = 0xFA5;
+                            sp4C = ASSET_FA5_DIALOG_UNKNOWN;
                         }
 
                         if(!D_8037DE00){
-                            D_8037DE00 = randi2(0xF86, sp4C);
+                            D_8037DE00 = randi2(ASSET_F86_DIALOG_UNKNOWN, sp4C);
                         }//L802D5F1C
 
                         if(volatileFlag_get(VOLATILE_FLAG_22)){
-                            if(gcdialog_showDialog(0xF82, 4, NULL, NULL, NULL, NULL)){
+                            if(gcdialog_showDialog(ASSET_F82_DIALOG_UNKNOWN, 4, NULL, NULL, NULL, NULL)){
                                 fileProgressFlag_set(FILEPROG_C1_BADDIES_ESCAPE_TEXT, TRUE);
                                 volatileFlag_set(VOLATILE_FLAG_22, 0);
                                 D_8037DE04 = 0.0f;
@@ -1136,7 +1142,7 @@ void func_802D5628(void){
                             if(gcdialog_showDialog(D_8037DE00, 0, NULL, NULL, NULL, NULL)){
                                 D_8037DE00++;
                                 if(!(D_8037DE00 < sp4C)){
-                                    D_8037DE00 = 0xF86;
+                                    D_8037DE00 = ASSET_F86_DIALOG_UNKNOWN;
                                 }//L802D6018
                                 D_8037DE04 = 0.0f;
                                 D_80367680 += 60.0;
@@ -1393,7 +1399,7 @@ int func_802D68B4(void){
 
 //set_hourglass_timer_seconds
 void code_4C020_setHourglassTimer(s32 seconds){
-    item_set(ITEM_0_HOURGLASS_TIMER, seconds * 60 - 1);
+    item_set(ITEM_0_HOURGLASS_TIMER, SECONDS_TO_FRAMES(seconds) - 1);
 }
 
 //hide_hourglass_timer

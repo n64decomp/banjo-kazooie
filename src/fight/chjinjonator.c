@@ -330,7 +330,7 @@ void chjinjonator_update(Actor *this){
                 subaddie_set_state_with_direction(this, JINJONATOR_STATE_11_FINAL_ATTACK, 0.001f, 1);
                 actor_playAnimationOnce(this);
                 func_802BB41C(0);
-                text_id = 0x115e + randi2(0,5);
+                text_id = ASSET_115E_DIALOG_UNKNOWN + randi2(0,5);
                 gcdialog_showDialog(text_id, 0x20, 0, 0, 0, 0);
             }
             break;

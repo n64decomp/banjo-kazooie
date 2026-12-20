@@ -84,11 +84,17 @@ void chbossjinjo_spawnParticlesAtFinalBoss(Actor *this, enum asset_e sprite1_id,
 void chbossjinjo_spawnAttackParticles(Actor *this) {
     s32 sparkle_sprite_id;
     s32 smoke_sprite_id;
+#if VERSION == VERSION_PAL
+    u8 is_boss_jinjo = TRUE;
+#endif
 
     switch (this->marker->id) {
         default:
             sparkle_sprite_id = ASSET_718_SPRITE_SPARKLE_WHITE_2;
             smoke_sprite_id = ASSET_6C2_SPRITE_SMOKE_WHITE;
+#if VERSION == VERSION_PAL
+            is_boss_jinjo = FALSE;
+#endif
             break;
 
         case MARKER_27B_BOSS_JINJO_ORANGE:
@@ -113,6 +119,22 @@ void chbossjinjo_spawnAttackParticles(Actor *this) {
     }
 
     chbossjinjo_spawnParticlesAtFinalBoss(this, sparkle_sprite_id, smoke_sprite_id, 1.0f);
+
+#if VERSION == VERSION_PAL
+    if (is_boss_jinjo) {
+        if (this->state == BOSSJINJO_STATE_5_HIT) {
+            return;
+        }
+
+        if ((this->state == BOSSJINJO_STATE_4_ATTACK) && (0.85 < anctrl_getAnimTimer(this->anctrl))) {
+            return;
+        }
+
+        if (comusic_isTrackQueued(COMUSIC_43_ENTER_LEVEL_GLITTER)) {
+            func_8025A7DC(COMUSIC_43_ENTER_LEVEL_GLITTER);
+        }
+    }
+#endif
 }
 
 void chbossjinjo_rotateYaw(Actor *this, s16 angle) {
@@ -253,7 +275,13 @@ void chBossJinjo_update(Actor *this){
                     }
 
                     sfxsource_playHighPriority(SFX_19_BANJO_LANDING_08);
+#if VERSION == VERSION_PAL
+                    if (comusic_isTrackQueued(COMUSIC_43_ENTER_LEVEL_GLITTER)) {
+                        func_8025A7DC(COMUSIC_43_ENTER_LEVEL_GLITTER);
+                    }
+#else
                     func_8025A7DC(COMUSIC_43_ENTER_LEVEL_GLITTER);
+#endif
                 }
             }
             

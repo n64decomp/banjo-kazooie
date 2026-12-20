@@ -144,6 +144,12 @@ void chflotsam_setNextState(Actor *this, s32 next_state){
                     break;
                 }
             }
+
+#if VERSION == VERSION_PAL
+            if (next_state == FLOTSAM_STATE_6_OW) {
+                next_state = FLOTSAM_STATE_5_UNK;
+            }
+#endif
         }//L8035C3F8
 
         if(next_state == FLOTSAM_STATE_5_UNK){

@@ -970,7 +970,7 @@ void func_80387730(Actor *this) {
     }
     if (!fileProgressFlag_get(this->actorTypeSpecificField + FILEPROG_39_CCW_OPEN) && player_isAbilityUnlocked(ABILITY_13_1ST_NOTEDOOR)) {
         player_getPosition(spAC);
-        if ((ml_vec3f_distance(spAC, this->position) < 500.0f) && (gcdialog_getCurrentTextId() != 0xF64)) {
+        if ((ml_vec3f_distance(spAC, this->position) < 500.0f) && (gcdialog_getCurrentTextId() != ASSET_F64_DIALOG_NOTEDOORS_LEARN)) {
             code_73640_printItemCount(ITEM_C_NOTE);
         }
         if (itemscore_noteScores_getTotal() >= note_door_cost_data[this->actorTypeSpecificField - 1]) {

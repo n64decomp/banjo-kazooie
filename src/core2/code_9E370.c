@@ -805,6 +805,9 @@ Actor *actor_new(s32 position[3], s32 yaw, ActorInfo* actorInfo, u32 flags){
     suLastBaddie->marker = marker_init(position, actorInfo->draw_func, (asset_getFlag(actorInfo->modelId) == 1) ? 0 : 1, actorInfo->markerId, (flags & 0x400) ? 1 : 0);
     suLastBaddie->marker->unk3E_0 = 1;
     suLastBaddie->unk138_28 = 1;
+#if VERSION != VERSION_USA_1_0
+    suLastBaddie->unk3C = flags;
+#endif
     suLastBaddie->unk10_3 = -1;
     suLastBaddie->unk10_4 = 0;
     suLastBaddie->unk10_8 = 0;
@@ -890,7 +893,7 @@ Actor *actor_new(s32 position[3], s32 yaw, ActorInfo* actorInfo, u32 flags){
             anctrl_reset(suLastBaddie->anctrl);
             anctrl_setIndex(suLastBaddie->anctrl, sp54->index);
             anctrl_setDuration(suLastBaddie->anctrl, sp54->duration);
-            anctrl_start(suLastBaddie->anctrl, "subaddie.c", 0x4A5);
+            anctrl_start(suLastBaddie->anctrl, "subaddie.c", VER_SELECT(0x4A5, 0x4A6, 0, 0));
         }
     }//L80327BA8
     suLastBaddie->unk124_11 = 0;
@@ -1271,7 +1274,7 @@ int actor_animationIsAt(Actor *this, f32 arg1){
 
 void func_803289EC(Actor *this , f32 anim_start_position, int direction){
     func_803285E8(this, anim_start_position, direction);
-    anctrl_start(this->anctrl, "subaddie.c", 0x6b1);
+    anctrl_start(this->anctrl, "subaddie.c", VER_SELECT(0x6B1, 0x6B2, 0, 0));
 }
 
 int func_80328A2C(Actor *this, f32 arg1, s32 direction, f32 probability){
@@ -1286,7 +1289,7 @@ int func_80328A2C(Actor *this, f32 arg1, s32 direction, f32 probability){
 
 void subaddie_set_state(Actor * this, u32 arg1){
     if(__subaddie_set_state(this, arg1) && this->anctrl){
-        anctrl_start(this->anctrl, "subaddie.c", 0X6CA);
+        anctrl_start(this->anctrl, "subaddie.c", VER_SELECT(0x6CA, 0x6CB, 0, 0));
     }
 }
 
@@ -1320,7 +1323,7 @@ bool subaddie_maybe_set_state_position_direction(Actor *this, s32 state, f32 sta
     if (randf() < probability) {
         if (__subaddie_set_state(this, state) && this->anctrl) {
             func_803285E8(this, start_position, direction);
-            anctrl_start(this->anctrl, "subaddie.c", 0x705);
+            anctrl_start(this->anctrl, "subaddie.c", VER_SELECT(0x705, 0x706, 0, 0));
         }
         return TRUE;
     }
@@ -1688,7 +1691,7 @@ void func_80329B68(Actor *this){
     anctrl_setDuration(this->anctrl, this->stored_anctrl_duration);
     anctrl_setStart(this->anctrl, this->stored_anctrl_timer);
     anctrl_setSubRange(this->anctrl, this->stored_anctrl_subrangeMin, this->stored_anctrl_subrangeMax);
-    anctrl_start(this->anctrl, "subaddie.c", 0x8fd);
+    anctrl_start(this->anctrl, "subaddie.c", VER_SELECT(0x8FD, 0x8FE, 0, 0));
     anctrl_setTimer(this->anctrl, this->sound_timer);
 }
 

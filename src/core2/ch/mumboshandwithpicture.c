@@ -105,16 +105,16 @@ void chMumbosHandWithPicture_update(Actor *this) {
         }
         switch(level_id_1){
             case LEVEL_2_TREASURE_TROVE_COVE:
-                text_id = level_id_2 + 0xE39; // 0xE3B
+                text_id = level_id_2 + ASSET_E39_DIALOG_UNKNOWN; // 0xE3B
                 break;
 
             case LEVEL_5_FREEZEEZY_PEAK:
-                text_id = level_id_2 + 0xE3B; // 0xE40
+                text_id = level_id_2 + ASSET_E3B_DIALOG_UNKNOWN; // 0xE40
                 break;
 
             case LEVEL_7_GOBIS_VALLEY:
             default:
-                text_id = level_id_2 + 0xE3D; // 0xE44
+                text_id = level_id_2 + ASSET_E3D_DIALOG_UNKNOWN; // 0xE44
                 break;
         }
         time = (f32) ((f64) (level_id_2 + 1) * 0.75);

@@ -34,7 +34,7 @@ enum parade_state_e {
 };
 
 /* .data */
-ParadeInfo D_8036D9A0[0x1B] = {
+ParadeInfo D_8036D9A0[] = {
     {MAP_8E_GL_FURNACE_FUN,         0x14, 90, "GRUNTILDA",         0},
     {MAP_8E_GL_FURNACE_FUN,         0x13, 110, "TOOTY",            0},
     {MAP_1_SM_SPIRAL_MOUNTAIN,      0x13, 100, "BOTTLES",          0},
@@ -55,6 +55,9 @@ ParadeInfo D_8036D9A0[0x1B] = {
     {MAP_12_GV_GOBIS_VALLEY,        0x39, 100, "TRUNKER",          0},
     {MAP_12_GV_GOBIS_VALLEY,        0x38, 125, "GOBI",             0},
     {MAP_16_GV_RUBEES_CHAMBER,      0x04, 35, "RUBEE AND TOOTS",   0},
+#if VERSION == VERSION_PAL
+    {MAP_1C_MMM_CHURCH,             0x05, 90, "MOTZAND",           0},
+#endif
     {MAP_26_MMM_NAPPERS_ROOM,       0x06, 110, "NAPPER",           0},
     {MAP_2C_MMM_BATHROOM,           0x03, 115, "LOGGO",            0},
     {MAP_31_RBB_RUSTY_BUCKET_BAY,   0x27, 105, "SNORKEL",          0},
@@ -64,7 +67,7 @@ ParadeInfo D_8036D9A0[0x1B] = {
     {MAP_1_SM_SPIRAL_MOUNTAIN,      0xFD, 20, "BANJO AND KAZOOIE", 0}
 };
 
-ParadeInfo D_8036DAE4[0x3A] ={
+ParadeInfo D_8036DAE4[] ={
     {MAP_93_GL_DINGPOT,             0x11, 105, "DINGPOT",           0},
     {MAP_84_CS_UNUSED_MACHINE_ROOM, 0x00, 107, "KLUNGO",            0},
     {MAP_1_SM_SPIRAL_MOUNTAIN,      0x29, 110, "TOPPER",            6},
@@ -104,7 +107,9 @@ ParadeInfo D_8036DAE4[0x3A] ={
     {MAP_12_GV_GOBIS_VALLEY,        0x3E, 113, "SLAPPA",            3},
     {MAP_13_GV_MEMORY_GAME,         0x03, 90, "MUM-MUM",            0},
     {MAP_16_GV_RUBEES_CHAMBER,      0x05, 115, "HISTUP",            0},
+#if VERSION != VERSION_PAL
     {MAP_1C_MMM_CHURCH,             0x05, 90, "MOTZAND",            0},
+#endif
     {MAP_24_MMM_TUMBLARS_SHED,      0x02, 95, "TUMBLAR",            0},
     {MAP_28_MMM_EGG_ROOM,           0x01, 0x20, "PORTRAIT CHOMPA",  4},
     {MAP_1D_MMM_CELLAR,             0x0A, 110, "TEE-HEE",          11},
@@ -124,7 +129,13 @@ ParadeInfo D_8036DAE4[0x3A] ={
     {MAP_66_CCW_SUMMER_WHIPCRACK_ROOM, 0x06, 83, "WHIPCRACK",       0},
     {MAP_72_GL_BGS_LOBBY,           0x04, 110, "CHEATO",            0}
 };
+
+#if VERSION != VERSION_PAL
 s8 D_8036DD9C[] = {1, 1, 1, 1, 11, 8, 6, 4, 3, 2, -1, -1, 0};
+#else
+s8 D_8036DD9C[] = {1, 1, 1, 1, 11, 8, 6, 4, 3, 2, -1, -1};
+char *D_8036E328_pal[] = { NULL, "BANJO ET KAZOOIE", "BANJO UND KAZOOIE" };
+#endif
 s32 D_8036DDAC[] = {0x379, -1};
 
 /* .bss */
@@ -196,7 +207,7 @@ void gcparade_setState(enum parade_state_e next_state) {
             D_803830F0.parade_element = D_8036D9A0;
             D_803830F0.indx = 0;
             D_803830F0.parade_id = PARADE_0_POST_FURNACE_FUN;
-            D_803830F0.count = 0x1B;
+            D_803830F0.count = sizeof(D_8036D9A0) / sizeof(ParadeInfo);
             comusic_playTrack(COMUSIC_8E_CREDITS);
             next_state = PARADE_STATE_3_WARP;
             gcparade_8031AC8C();
@@ -206,7 +217,7 @@ void gcparade_setState(enum parade_state_e next_state) {
             D_803830F0.parade_element = D_8036DAE4;
             D_803830F0.indx = 0;
             D_803830F0.parade_id = PARADE_1_POST_GRUNTY_BATTLE;
-            D_803830F0.count = 0x3A;
+            D_803830F0.count = sizeof(D_8036DAE4) / sizeof(ParadeInfo);
             func_8025A55C(0, 0x1388, 0xB);
             func_8025AB00();
             comusic_playTrack(COMUSIC_8E_CREDITS);
@@ -296,7 +307,7 @@ void gcparade_update(void) {
                             if (D_803830F0.parade_element->exit >= 0) 
                                 sp34 = 0xA8;
                             timedFunc_set_1(1.0f, (GenFunction_1)func_80311714, 0);
-                            func_80324DBC(1.0f, D_803830F0.indx + 0x11AF, sp34, NULL, NULL, gcparade_textCallback, NULL);
+                            func_80324DBC(1.0f, D_803830F0.indx + ASSET_11AF_DIALOG_UNKNOWN, sp34, NULL, NULL, gcparade_textCallback, NULL);
                             timedFunc_set_1(1.0f, (GenFunction_1)func_80311714, 1);
                         } else if (D_803830F0.parade_element->exit >= 0) {
                             func_8028F918(2);
@@ -332,6 +343,12 @@ void gcparade_update(void) {
 void gcparade_free(void){}
 
 void gcparade_start(void){
+#if VERSION == VERSION_PAL
+    if (code94620_func_8031B5B0() > 0) {
+        // Modify "BANJO AND KAZOOIE" string based on selected language
+        D_8036D9A0[(sizeof(D_8036D9A0) / sizeof(ParadeInfo)) - 1].str = D_8036E328_pal[code94620_func_8031B5B0()];
+    }
+#endif
     volatileFlag_set(VOLATILE_FLAG_20_BEGIN_CHARACTER_PARADE, FALSE);
     volatileFlag_set(VOLATILE_FLAG_1F_IN_CHARACTER_PARADE, TRUE);
     if(volatileFlag_getAndSet(VOLATILE_FLAG_C0_BEGIN_FINAL_CHARACTER_PARADE, FALSE))

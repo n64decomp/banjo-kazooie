@@ -2,13 +2,7 @@
 #include "functions.h"
 #include "variables.h"
 
-#if VERSION == VERSION_USA_1_0
-
-int func_8038AAB0(void) {
-    return 0;
-}
-
-#elif VERSION == VERSION_PAL
+#if VERSION == VERSION_PAL
 
 struct language_selection_screen_s {
     u8 *unk0;
@@ -105,8 +99,12 @@ void func_8038B654_pal(void) {
     }
 }
 
-u8 func_8038B6C8_pal(void) {
-    return D_8038BFC1_pal;
-}
-
 #endif
+
+u8 SM_func_8038AAB0(void) {
+#if VERSION != VERSION_PAL
+    return 0;
+#else
+    return D_8038BFC1_pal;
+#endif
+}
